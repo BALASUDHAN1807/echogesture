@@ -47,7 +47,9 @@ def predict_from_features(x, model_path=None):
 
 
 def predict(video_path: str) -> dict:
-    """Return the predicted gloss/word for one video clip. Runs fully on-device."""
+    """Return the predicted gloss/word for one video clip. Runs fully on-device.
+
+    Raises FileNotFoundError or ValueError when there is no video or no person to read a sign from."""
     from features import video_to_model_input   # lazy: keeps import cheap
     t0 = time.perf_counter()
     x = video_to_model_input(video_path)
@@ -85,7 +87,10 @@ def main():
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     with open(a.out, "w") as f:
         for cid, path in _clip_list(a.clips):
-            r = predict(str(path))
+            try:
+                r = predict(str(path))
+            except (OSError, ValueError) as e:      # one bad clip must not stop the batch
+                r = {"prediction": None, "top5": [], "confidence": 0.0, "latency_ms": 0.0, "error": str(e)}
             r["clip_id"] = cid                      # must match the test manifest exactly
             f.write(json.dumps(r) + "\n")
     print("wrote", a.out)

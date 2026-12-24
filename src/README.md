@@ -20,6 +20,9 @@ from main import predict
 predict("clip.mp4")
 # {"clip_id": "clip", "prediction": "HELLO", "top5": [...], "confidence": 0.81, "latency_ms": 23.4}
 ```
+A missing file, a broken video or a clip with no person in it raises `FileNotFoundError` or `ValueError`. In a batch,
+that clip gets `"prediction": null` and an `"error"` message, and the rest continue.
+
 Batch: `python main.py --clips <folder or CSV(clip_id,path)> --out ../results/predictions.jsonl`
 
 `latency_ms` is the full pipeline (landmarks + model) by default; `ECHO_LATENCY=model` reports model-only time.
@@ -63,9 +66,9 @@ Measured through the same MediaPipe path that `predict()` uses. Exact figures ar
 | Latency drift over 10 min | <= 20 % | -7.7 % on the same cloud CPU (noise; not a phone) |
 | Full pipeline per clip (`predict()`) | n/a | median 1.43 s, p95 1.52 s on the same CPU |
 
-Running the literal `predict()` on all 258 test videos gives 84.50 % top-1 / 95.35 % top-5
-(`../results/predictions_wlasl100_test.jsonl`). It differs from the table by one clip because that run used
-Python 3.11 with a different ONNX Runtime build.
+Running the literal `predict()` on all 258 test videos with the pinned MediaPipe 0.10.21 gives 84.88 % top-1 /
+95.74 % top-5 (219 and 247 clips, `../results/predictions_wlasl100_test.jsonl`). The table above was measured with
+MediaPipe 0.10.14, which can no longer be installed from PyPI; `predict()` scored 84.50 % / 95.35 % with it.
 
 Earlier versions, for reference: a single model trained on SPOTER landmarks only scored 63.18 % on the
 SPOTER-landmark test set; a five-seed ensemble of that scored 70.16 % there and 79.46 % on the real videos.

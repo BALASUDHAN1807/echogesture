@@ -42,3 +42,5 @@ cd src
 pip install -r requirements.txt
 python main.py --clips <folder of clips> --out ../results/predictions.jsonl
 ```
+
+Tests, from the repository root: `pip install pytest && python -m pytest tests`

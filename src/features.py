@@ -3,6 +3,8 @@
 Landmark sequence format used everywhere: array [N, 49, 3] = (x, y, present) per point,
 points ordered: 7 pose joints, 21 left-hand, 21 right-hand (the signer's own left/right).
 """
+from pathlib import Path
+
 import numpy as np
 
 from config import (T, POSE_IDX, N_POSE, N_HAND, N_POINTS, L_HAND, R_HAND, POSE_VIS_MIN,
@@ -121,7 +123,14 @@ def to_model_input(seq):
 
 
 def video_to_model_input(video_path):
+    """Raises FileNotFoundError or ValueError instead of letting the model guess from nothing."""
+    if not Path(video_path).is_file():
+        raise FileNotFoundError(f"no such video: {video_path}")
     pts, mask = extract_raw(video_path)
+    if not len(pts):
+        raise ValueError(f"not a readable video: {video_path}")
+    if not mask.any():
+        raise ValueError(f"no person found in the video: {video_path}")
     return to_model_input(resample(normalize_sequence(pts, mask)))
 
 

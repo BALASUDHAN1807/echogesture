@@ -1,8 +1,8 @@
 # Inference (needed by main.py predict())
 numpy>=1.26,<2.0
 opencv-python-headless>=4.9,<4.11
-# pinned: newer releases removed the mp.solutions (Holistic) API used in features.py
-mediapipe==0.10.14
+# pinned: the last releases with the mp.solutions (Holistic) API used in features.py
+mediapipe==0.10.21
 onnxruntime>=1.18
 
 # Training / conversion only
