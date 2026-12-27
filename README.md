@@ -2,7 +2,7 @@
 
 EchoGesture knows 100 American Sign Language words. It shows you a word, watches you sign it, and tells you which word it saw. Your video never leaves your device.
 
-**Try it: https://echogesture.vercel.app** (about 31 MB the first time, then it also works without internet)
+**Try it: https://echogesture.vercel.app** (about 27 MB the first time, then it also works without internet)
 
 ![The app says yes to the sign for help, and shows the hands' path](docs/app.png)
 
