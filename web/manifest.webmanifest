@@ -1,0 +1,10 @@
+{
+  "name": "EchoGesture",
+  "short_name": "EchoGesture",
+  "description": "Practise sign language with your camera, privately",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F2F6F9",
+  "theme_color": "#0E1B3D",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

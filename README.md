@@ -1,12 +1,40 @@
-# EchoGesture: on-device sign language recognition
+# EchoGesture: practise sign language with your camera
 
-Samsung PRISM XR Hackathon 2026, Track 2.
+EchoGesture knows 100 American Sign Language words. It shows you a word, watches you sign it, and tells you which word it saw. Your video never leaves your device.
 
-EchoGesture recognises isolated sign-language words from a video clip, entirely on the device.
-MediaPipe turns each frame into body and hand landmarks, the frames are discarded, and a small INT8
-temporal CNN predicts the word from the landmarks alone. No video is stored or sent anywhere.
+**Try it: https://echogesture.vercel.app** (about 31 MB the first time, then it also works without internet)
 
-## Results (WLASL100 test split, 258 real videos, 100 words)
+![The app says yes to the sign for help, and shows the hands' path](docs/app.png)
+
+## The problem
+
+People who learn sign language mostly practise alone, with nobody to say whether a sign was right. EchoGesture gives that answer in a second or two, without sending a video of you to anyone.
+
+## What it does
+
+- **Practise:** signs the reliable words first, says "yes", "close" or "that looked like...", and links to videos of the real sign
+- **Sign anything:** make signs one by one and the words line up, with a button to say them aloud
+- **Words:** each word you sign correctly leaves a drawing of your hands
+- **Says when it isn't sure** instead of guessing, with a tip about light, distance or speed
+- Works with a camera or a video file, on computers and phones, and offline after the first visit
+
+It is **not a translator**. It knows single words, not sentences, and it does not know Indian Sign Language. Don't rely on it for medical, legal or emergency communication.
+
+## How it works
+
+MediaPipe turns each picture into body and hand points, and the picture is thrown away. A small INT8 temporal CNN reads 32 steps of those points and gives the word. The model was trained from scratch in Python (`src/`). The app (`web/`) runs the same steps in the browser.
+
+```
+camera -> MediaPipe points -> find the start and end of the sign -> 32 steps -> 1.7 MB model -> word
+```
+
+First made for the Samsung PRISM XR Hackathon 2026, Track 2.
+
+## Results in the app
+
+In Chrome, on the same 258 real test videos: **84% right**. When the app gives a clear answer, about 3 times out of 4, it is right about 95% of the time. Details and limits are in [`web/README.md`](web/README.md).
+
+## Results of the model in Python (WLASL100 test split, 258 real videos, 100 words)
 
 | Metric | Target | Measured |
 |---|---|---|
@@ -23,6 +51,7 @@ Full metrics are in [`results/results.csv`](results/results.csv). Limits and the
 
 | Path | Contents |
 |---|---|
+| `web/` | the app: screens, camera, tests and [its own README](web/README.md) |
 | `src/main.py` | `predict(video_path) -> dict`, the inference entry point |
 | `src/` | feature extraction, augmentation, model, training, INT8 conversion, evaluation |
 | `src/models/echogesture_int8.onnx` | the quantized model (5-seed ensemble, 1.68 MB) |
@@ -35,7 +64,11 @@ Full metrics are in [`results/results.csv`](results/results.csv). Limits and the
 | [Canva version](https://www.canva.com/d/swOz12dXGJAmoNb) | the same presentation, designed in Canva (view link) |
 | `AI_DISCLOSURE.md` | how AI tools were used in this project |
 
-## Quick start (Python 3.11)
+## Quick start
+
+The app: `cd web && npm ci && npm run build && node serve.mjs`, then open http://localhost:8080.
+
+The Python code (Python 3.11):
 
 ```bash
 cd src
@@ -44,3 +77,13 @@ python main.py --clips <folder of clips> --out ../results/predictions.jsonl
 ```
 
 Tests, from the repository root: `pip install pytest && python -m pytest tests`
+
+App tests: `cd web && npm test`
+
+## Licence of the data
+
+The model was trained on [WLASL](https://github.com/dxli94/WLASL), which allows academic and computational use only, and no commercial use. The same goes for this app.
+
+## Author
+
+Balasudhan R. How AI tools were used is described in [`AI_DISCLOSURE.md`](AI_DISCLOSURE.md).

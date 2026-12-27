@@ -12,6 +12,8 @@
 - Found the training data, ran landmark extraction, training, quantization and evaluation, and produced
   `results/results.csv` and `results/predictions_wlasl100_test.jsonl`.
 - Made the demo video and the presentation in `docs/`.
+- Built the web app in `web/` (December 2026): the browser version of the feature code, the start and stop detection,
+  the screens, the tests and the browser measurements.
 - Wrote the README files and this disclosure.
 
 ## What the team did

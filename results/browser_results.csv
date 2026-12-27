@@ -1,0 +1,6 @@
+test,pictures_per_second,clips,top1_percent,top3_percent,clear_answers_percent,clear_answers_right_percent
+"32 even pictures per clip, like src/features.py",,258,83.7,94.6,76,96.4
+live start and stop detection,12.5,258,84.9,93.4,74,96.4
+live start and stop detection,6.3,258,83.3,92.2,74,95.3
+live start and stop detection,4.2,258,84.1,91.1,72,95.2
+live start and stop detection,3.1,258,67.1,76.7,62,91.3

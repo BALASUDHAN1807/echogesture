@@ -1,0 +1,34 @@
+{
+  "megabytes": 31,
+  "easy": [
+    "HELP",
+    "APPLE",
+    "BLUE",
+    "TABLE",
+    "FISH",
+    "YEAR",
+    "COUSIN",
+    "NO",
+    "HAT",
+    "MANY",
+    "MAN",
+    "BIRD",
+    "CAN",
+    "TALL",
+    "DARK",
+    "BASKETBALL",
+    "BED",
+    "WHITE",
+    "WORK",
+    "BLACK"
+  ],
+  "hard": [
+    "SCHOOL",
+    "CORN",
+    "FINE",
+    "PIZZA",
+    "THIN",
+    "SAME"
+  ],
+  "accuracy": "On 258 real test videos it gave a clear answer about 3 times out of 4, and about 95% of those answers were right. Expect less with dim light, and with people who sign differently from the training videos."
+}

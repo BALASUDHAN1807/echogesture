@@ -3,3 +3,5 @@ __pycache__/
 data/*
 !data/.gitkeep
 *.pt
+web/node_modules/
+web/dist/
