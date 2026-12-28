@@ -1,4 +1,4 @@
-/* The EchoGesture model: 32 steps of points in, one of 100 words out. Runs in the browser. */
+/* The EchoGesture model: 32 steps of points in, one word out. Runs in the browser. */
 import { MODEL_DIM, STEPS, framesToInput } from "./features.js";
 
 export class SignModel {
@@ -6,9 +6,9 @@ export class SignModel {
     Object.assign(this, { ort, session, words });
   }
 
-  static async load(ort, base) {
+  static async load(ort, base, files) {
     const [model, words] = await Promise.all(
-      ["echogesture_int8.onnx", "classes.json"].map(async (name) => {
+      files.map(async (name) => {
         const reply = await fetch(base + name);
         if (!reply.ok) throw new Error(`Could not load ${name} (${reply.status})`);
         return name.endsWith("json") ? reply.json() : reply.arrayBuffer();

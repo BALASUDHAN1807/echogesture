@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>EchoGesture: practise sign language with your camera</title>
-  <meta name="description" content="Practise 100 American Sign Language words with your camera. EchoGesture tells you which word it saw. Your video never leaves your device.">
+  <meta name="description" content="Practise American or Indian Sign Language words with your camera. EchoGesture tells you which word it saw. Your video never leaves your device.">
   <meta name="theme-color" content="#0E1B3D">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
@@ -21,6 +21,12 @@
       <button type="button" data-view="anything" aria-pressed="false">Sign anything</button>
       <button type="button" data-view="words" aria-pressed="false">Words</button>
     </nav>
+    <label class="language" for="language">Sign language
+      <select id="language">
+        <option value="asl">American</option>
+        <option value="isl">Indian</option>
+      </select>
+    </label>
   </header>
 
   <main id="main" data-view="practise">
@@ -35,7 +41,7 @@
     </section>
 
     <section class="ask" data-for="anything" aria-labelledby="anything-title">
-      <h1 id="anything-title">Sign any of the 100 words</h1>
+      <h1 id="anything-title">Sign any of the <span class="total">100</span> words</h1>
       <p>Make one sign at a time and lower your hands after each one. The words line up here.</p>
       <p id="line" class="line" aria-live="polite"></p>
       <p class="row">
@@ -97,11 +103,11 @@
   <footer>
     <h2>Good to know</h2>
     <ul>
-      <li><strong>It knows 100 words,</strong> all from American Sign Language. It can't follow sentences, and it doesn't know Indian Sign Language.</li>
+      <li><strong>It knows <span class="total">100</span> words</strong> of <span id="language-name">American Sign Language</span>, and can't follow sentences. American and Indian signs are different languages, so choose yours at the top. <span id="note" hidden></span></li>
       <li><strong>It can be wrong.</strong> <span id="accuracy">It does best in bright light with both shoulders in the picture.</span> Don't rely on it for medical, legal or emergency communication.</li>
       <li><strong>Your video is never sent or saved.</strong> The page turns it into points on your device, and only keeps the drawings of signs you got right, in this browser.</li>
     </ul>
-    <p>A student project by <a href="https://github.com/BALASUDHAN1807">Balasudhan R</a>, first made for the Samsung PRISM XR Hackathon 2026. <a href="https://github.com/BALASUDHAN1807/echogesture">Code and test results</a>. Trained on the <a href="https://github.com/dxli94/WLASL">WLASL</a> dataset, for academic and non-commercial use only.</p>
+    <p>A student project by <a href="https://github.com/BALASUDHAN1807">Balasudhan R</a>, first made for the Samsung PRISM XR Hackathon 2026. <a href="https://github.com/BALASUDHAN1807/echogesture">Code and test results</a>. The American signs were learned from the <a href="https://github.com/dxli94/WLASL">WLASL</a> dataset, the Indian signs from <a href="https://zenodo.org/records/4010759">INCLUDE</a> by IIT Madras and AI4Bharat with hand points from <a href="https://zenodo.org/records/6674324">OpenHands</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). For academic and non-commercial use only.</p>
   </footer>
   <noscript><p class="noscript">EchoGesture reads signs inside your browser, so it needs JavaScript.</p></noscript>
 </body>

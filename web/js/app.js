@@ -12,12 +12,15 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const settings = await (await fetch("settings.json")).json();
 let storage = null;
 try { storage = window.localStorage; } catch { /* blocked by the browser */ }
-const words = settings.words;
-const progress = new Progress(words, storage ?? { getItem: () => null, setItem() {} });
+storage ??= { getItem: () => null, setItem() {} };
+const KEPT_LANGUAGE = "echogesture-language";
+
+let language = null; // the settings of the chosen sign language, with its words
+let progress = null;
 
 let view = "practise";
 let target = null;
-let engine = null; // the tracker and the model, once they are loaded
+let engine = null; // the tracker, once it is loaded, and the models by language
 let stream = null;
 let busy = false; // reading a sign or a file
 let timer = null; // a sign that is recorded with the timer
@@ -34,8 +37,9 @@ const SLOWEST = 4; // pictures a second. Below this the start of a sign is often
 function choose(word) {
   target = word;
   $("target").textContent = name(word);
-  $("hard").hidden = !settings.hard.includes(word);
-  $("how").href = `https://www.signasl.org/sign/${word.toLowerCase()}`;
+  $("target").classList.toggle("long", word.split(" ").some((part) => part.length > 10)); // so that it does not break inside a word
+  $("hard").hidden = !language.hard.includes(word);
+  $("how").href = language.help.replace("{word}", encodeURIComponent(word.toLowerCase()));
   $("result").hidden = true;
 }
 
@@ -46,9 +50,38 @@ function show(next) {
   if (next === "words") listWords();
 }
 
-// ---------------------------------------------------------------- loading the tracker and the model
+const another = () => choose(nextWord(language.words, language, progress, target));
+
+/** Everything that belongs to one sign language: its words, progress, help and notes. */
+function useLanguage(id) {
+  language = settings.languages[id];
+  progress = new Progress(language.words, storage, language.progress);
+  timer = null;
+  line = [];
+  $("language").value = id;
+  $("language-name").textContent = language.name;
+  for (const total of document.querySelectorAll(".total")) total.textContent = language.words.length;
+  $("accuracy").textContent = language.accuracy;
+  $("note").textContent = language.note ?? "";
+  $("note").hidden = !language.note;
+  $("result").hidden = true;
+  target = null;
+  showLine();
+  another();
+  if (view === "words") listWords();
+  if (engine) readModel(engine).catch((error) => console.warn(error)); // early, so the first sign is read faster. finish() tries again
+}
+
+// ---------------------------------------------------------------- loading the tracker and the models
+/** The model of the chosen language. It is only downloaded when someone needs it. */
+function readModel({ ort, base, models }) {
+  const mine = language;
+  models[mine.model] ??= SignModel.load(ort, base, [mine.model, mine.classes]).catch((error) => { delete models[mine.model]; throw error; });
+  return models[mine.model];
+}
+
 async function load() {
-  if (engine) return engine;
+  if (engine) { await readModel(engine); return engine; }
   const bar = $("progress");
   $("cover-message").textContent = `Getting the sign reader ready. It's about ${settings.megabytes} MB, only the first time.`;
   bar.hidden = false;
@@ -57,9 +90,10 @@ async function load() {
   const ort = await import(`${base}ort.wasm.min.mjs`);
   ort.env.wasm.wasmPaths = base;
   ort.env.wasm.numThreads = 1;
-  const [tracker, model] = await Promise.all([Tracker.load(base, settings.sizes, (part) => { bar.value = part; }), SignModel.load(ort, base)]);
+  const models = {};
+  const [tracker] = await Promise.all([Tracker.load(base, settings.sizes, (part) => { bar.value = part; }), readModel({ ort, base, models })]);
   bar.hidden = true;
-  engine = { tracker, model };
+  engine = { tracker, ort, base, models };
   return engine;
 }
 
@@ -72,6 +106,7 @@ function trouble(message) {
 function hold(on) {
   busy = on;
   camera.disabled = on;
+  $("language").disabled = on;
   $("file").disabled = on;
 }
 
@@ -136,7 +171,8 @@ const nextPicture = () => new Promise((resolve) => {
 
 /** Reads picture after picture until the camera is turned off. */
 async function watch(mine) {
-  const detector = new SignDetector();
+  let detector = new SignDetector();
+  let reading = language;
   const trail = [];
   const times = []; // when the last pictures were read
   while (stream === mine) {
@@ -152,6 +188,11 @@ async function watch(mine) {
       break;
     }
     if (stream !== mine) break;
+    if (language !== reading) { // a sign that began in the other language does not count
+      detector = new SignDetector();
+      reading = language;
+      state("idle");
+    }
     const now = performance.now();
     trail.push({ frame, now });
     times.push(now);
@@ -224,13 +265,22 @@ async function startTimer() {
 
 // ---------------------------------------------------------------- the answer
 async function finish(frames) {
+  const mine = language;
   state("reading");
   say("Reading your sign");
   const handSeen = frames.some((f) => f[7 * 3 + 2] || f[28 * 3 + 2]);
   if (frames.length < 2 || !handSeen) {
     answer({ kind: "unsure", title: "I couldn't see a sign", detail: advice(frames), word: null }, null, []);
   } else {
-    const guesses = await engine.model.read(frames);
+    let guesses;
+    try {
+      guesses = await (await readModel(engine)).read(frames);
+    } catch (error) {
+      console.error(error);
+      trouble(LOADING_FAILED);
+      return;
+    }
+    if (language !== mine) return; // changed while reading
     const verdict = judge(guesses, view === "practise" ? target : null, advice(frames));
     const trace = traceOf(frames);
     if (verdict.word) {
@@ -337,10 +387,10 @@ async function readFile(file) {
 // ---------------------------------------------------------------- the words page
 function listWords() {
   $("score").textContent = progress.count
-    ? `You have drawn ${progress.count} of ${words.length}. Choose a word to practise it.`
-    : `Each word you sign correctly leaves its drawing here. There are ${words.length} to collect. Choose one to start.`;
+    ? `You have drawn ${progress.count} of ${language.words.length}. Choose a word to practise it.`
+    : `Each word you sign correctly leaves its drawing here. There are ${language.words.length} to collect. Choose one to start.`;
   $("clear").hidden = !progress.count;
-  $("grid").replaceChildren(...words.map((word) => {
+  $("grid").replaceChildren(...language.words.map((word) => {
     const [item, button, label] = ["li", "button", "b"].map((tag) => document.createElement(tag));
     const drawing = document.createElement(progress.has(word) ? "canvas" : "div");
     if (!progress.has(word)) drawing.className = "empty";
@@ -352,7 +402,7 @@ function listWords() {
     item.append(button);
     return item;
   }));
-  for (const [i, word] of words.entries()) if (progress.has(word)) drawTrace($("grid").children[i].querySelector("canvas"), progress.words[word]);
+  for (const [i, word] of language.words.entries()) if (progress.has(word)) drawTrace($("grid").children[i].querySelector("canvas"), progress.words[word]);
 }
 
 // ---------------------------------------------------------------- start
@@ -361,8 +411,12 @@ camera.addEventListener("click", turnOn);
 $("off").addEventListener("click", turnOff);
 $("timer").addEventListener("click", startTimer);
 $("file").addEventListener("change", (event) => readFile(event.target.files[0]));
-$("another").addEventListener("click", () => choose(nextWord(words, settings, progress, target)));
-$("next").addEventListener("click", () => choose(nextWord(words, settings, progress, target)));
+$("another").addEventListener("click", another);
+$("next").addEventListener("click", another);
+$("language").addEventListener("change", (event) => {
+  useLanguage(event.target.value);
+  try { storage.setItem(KEPT_LANGUAGE, event.target.value); } catch { /* full or blocked: keep it for this visit */ }
+});
 $("undo").addEventListener("click", () => { line.pop(); showLine(); });
 $("speak").addEventListener("click", () => {
   speechSynthesis.cancel();
@@ -371,9 +425,10 @@ $("speak").addEventListener("click", () => {
 $("clear").addEventListener("click", () => { if (window.confirm("Delete all your drawings? This can't be undone.")) { progress.clear(); listWords(); } });
 window.addEventListener("pagehide", () => stream?.getTracks().forEach((track) => track.stop()));
 
-choose(nextWord(words, settings, progress, null));
+let kept = null;
+try { kept = storage.getItem(KEPT_LANGUAGE); } catch { /* blocked: start with American */ }
+useLanguage(Object.hasOwn(settings.languages, kept ?? "") ? kept : "asl");
 play($("demo"), (part) => drawRings($("demo"), part), 1400);
 new ResizeObserver(() => { if (!cover.hidden) drawRings($("demo")); }).observe($("demo"));
-if (settings.accuracy) $("accuracy").textContent = settings.accuracy;
 if ("serviceWorker" in navigator && window.isSecureContext) navigator.serviceWorker.register("sw.js").catch((error) => console.warn(error));
 document.documentElement.dataset.ready = "yes";

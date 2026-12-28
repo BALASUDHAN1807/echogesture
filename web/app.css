@@ -26,6 +26,10 @@ button:disabled { opacity: 0.6; cursor: progress; }
 header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1.5rem; max-width: 76rem; margin: 0 auto; padding: 1rem 1.5rem; }
 .logo { display: flex; align-items: center; gap: 0.6rem; font-size: 1.25rem; font-weight: 750; color: var(--navy); text-decoration: none; }
 nav { display: flex; gap: 0.25rem; }
+.language { display: flex; align-items: center; gap: 0.6rem; }
+.language select { min-height: 2.75rem; padding: 0.4rem 0.6rem; border: 2px solid var(--line); border-radius: 0.6rem; background: #fff; color: var(--navy); font: inherit; font-weight: 600; cursor: pointer; }
+.language select:hover { border-color: var(--navy); }
+.language select:disabled { opacity: 0.6; cursor: progress; }
 nav button { padding: 0.4rem 0.9rem; border-radius: 0; border-bottom: 3px solid transparent; }
 nav button:hover { border-bottom-color: var(--line); }
 nav button[aria-pressed="true"] { border-bottom-color: var(--navy); }
@@ -38,6 +42,7 @@ main[data-view="words"] > :is(.stage, .strip, .result, .steps) { display: none; 
 .ask { grid-area: ask; display: grid; gap: 0.75rem; align-content: start; }
 .ask h1 { font-weight: 800; line-height: 1.02; letter-spacing: -0.02em; text-wrap: balance; }
 #target { font-size: clamp(3rem, 7vw, 5.25rem); overflow-wrap: anywhere; }
+#target.long { font-size: clamp(2.35rem, 5vw, 3.75rem); }
 #anything-title { font-size: clamp(1.8rem, 3.4vw, 2.6rem); line-height: 1.12; }
 .line { min-height: 2.6rem; font-size: 1.7rem; font-weight: 700; line-height: 1.35; }
 

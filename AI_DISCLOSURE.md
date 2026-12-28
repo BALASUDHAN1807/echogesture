@@ -14,6 +14,9 @@
 - Made the demo video and the presentation in `docs/`.
 - Built the web app in `web/` (December 2026): the browser version of the feature code, the start and stop detection,
   the screens, the tests and the browser measurements.
+- Added Indian Sign Language (December 2026): prepared the INCLUDE points, found and fixed the mixed-up picture sides in them,
+  chose and joined the words, trained and converted the model, checked it on the real videos, and built the language choice.
+  No ISL signer has checked the words yet.
 - Wrote the README files and this disclosure.
 
 ## What the team did
@@ -26,7 +29,11 @@
 - **MediaPipe Holistic** (Google): pretrained landmark detector, used unchanged.
 - **WLASL** (Li et al., 2020): word list, splits and videos for the first 100 glosses
   (videos obtained from the GitHub repository `4n-ngth/WLASL100_I3D`).
+- **INCLUDE** (Sridhar et al., 2020, IIT Madras and AI4Bharat): videos of Indian Sign Language words, CC BY 4.0,
+  https://zenodo.org/records/4010759
+- **OpenHands** (AI4Bharat): MediaPipe points for the INCLUDE videos, CC BY 4.0, https://zenodo.org/records/6674324
 - **SPOTER supplementary data** (Boháček and Hrúz, 2022): public 2D landmark files for WLASL100.
 - PyTorch, ONNX and ONNX Runtime for training and inference.
 
-No pretrained sign-language recognition model was used. The classifier was trained from scratch.
+No pretrained sign-language recognition model was used. The American classifier was trained from
+scratch, and the Indian one was fine-tuned from an earlier model of this project.

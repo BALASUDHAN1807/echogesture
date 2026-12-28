@@ -83,6 +83,11 @@ Known limits, stated plainly:
   (about 1.4 s for a 32-frame clip on the same CPU, i.e. roughly 45 ms per frame). Power and thermal
   figures need a phone.
 
+## Indian Sign Language
+
+The second model in `models/isl/` has its own scripts (`prepare_include.py`, `split_include.py`, `choose_words.py`, `measure_isl.py`).
+The steps and results are in [`../ISL.md`](../ISL.md). `predict()` in `main.py` still reads American signs.
+
 ## Design
 - **Pose-invariant features:** 7 upper-body joints + 21 landmarks per hand (2D). Centred on the mid-shoulder point, scaled by shoulder width, rotated to the shoulder line. Extra channels: wrist-centred hand shape, presence flags, frame-to-frame velocity (289 values per frame, 32 frames per clip).
 - **Robustness:** training augmentation covers rotation, anisotropic scale, landmark noise, hand and arm-joint dropout, dropped frames, mirroring (left-handed signers), speed and trim changes, mixup, plus two different landmark extractors per training clip. `evaluate.py` reports the accuracy drop on a fixed degraded copy of the test set (12 degree tilt, 10 % horizontal squeeze, jitter, a hand occlusion, 15 % dropped frames).

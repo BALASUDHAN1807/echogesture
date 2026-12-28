@@ -12,6 +12,7 @@ const vendor = {
     "holistic_solution_simd_wasm_bin.js", "holistic_solution_simd_wasm_bin.wasm", "pose_landmark_full.tflite"],
   "node_modules/onnxruntime-web/dist/": ["ort.wasm.min.mjs", "ort-wasm-simd-threaded.mjs", "ort-wasm-simd-threaded.wasm"],
   "../src/models/": ["echogesture_int8.onnx", "classes.json"],
+  "../src/models/isl/": ["isl_int8.onnx", "isl_classes.json"],
 };
 const hash = createHash("sha256");
 for (const [folder, names] of Object.entries(vendor)) for (const name of names) hash.update(await readFile(from(folder + name)));
@@ -30,12 +31,8 @@ const page = ["index.html", "app.css", "icon.svg", "manifest.webmanifest"];
 for (const name of page) await cp(from(name), new URL(name, dist));
 await cp(from("js/"), new URL("js/", dist), { recursive: true });
 await cp(from("node_modules/@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2"), new URL("font.woff2", dist));
-const settings = {
-  ...JSON.parse(await readFile(from("settings.json"))),
-  version,
-  sizes,
-  words: JSON.parse(await readFile(from("../src/models/classes.json"))),
-};
+const settings = { ...JSON.parse(await readFile(from("settings.json"))), version, sizes };
+for (const language of Object.values(settings.languages)) language.words = JSON.parse(await readFile(new URL(language.classes, home)));
 await writeFile(new URL("settings.json", dist), JSON.stringify(settings));
 
 const files = ["./", ...page.slice(1), "font.woff2", "settings.json", ...(await readdir(from("js/"))).map((f) => `js/${f}`)];

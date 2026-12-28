@@ -1,15 +1,13 @@
-/* Progress, kept in this browser only. Everything still works when the browser does not allow storage. */
-const KEY = "echogesture-words";
-
+/* Progress, kept in this browser only, under a key of its own for each sign language. Everything still works when the browser does not allow storage. */
 /** Whether a kept drawing is whole. Older or damaged ones are left out. */
 const isTrace = (t) => Array.isArray(t) && t.length === 2 && t.every((hand) => Array.isArray(hand?.path) && Array.isArray(hand.echoes) && hand.echoes.every((e) => Array.isArray(e?.points)));
 
 export class Progress {
-  constructor(words, storage) {
-    this.storage = storage;
+  constructor(words, storage, key) {
+    Object.assign(this, { storage, key });
     this.words = {};
     try {
-      const saved = JSON.parse(storage.getItem(KEY)) ?? {};
+      const saved = JSON.parse(storage.getItem(key)) ?? {};
       for (const word of words) if (isTrace(saved[word])) this.words[word] = saved[word];
     } catch { /* nothing saved, or not readable: start fresh */ }
   }
@@ -18,7 +16,7 @@ export class Progress {
   add(word, trace) { this.words[word] = trace; this.#save(); }
   clear() { this.words = {}; this.#save(); }
   #save() {
-    try { this.storage.setItem(KEY, JSON.stringify(this.words)); } catch { /* full or blocked: keep it for this visit */ }
+    try { this.storage.setItem(this.key, JSON.stringify(this.words)); } catch { /* full or blocked: keep it for this visit */ }
   }
 }
 
