@@ -12,6 +12,7 @@ movement is kept as the starting point, and only the last layer (one output for 
 """
 import argparse
 import json
+from pathlib import Path
 
 import numpy as np
 import torch
@@ -66,6 +67,7 @@ def main():
     ap.add_argument("--also-train", nargs="*", default=[], help="extra npz files merged into the training set")
     ap.add_argument("--out", default="echonet.pt", help="checkpoint file name inside models/")
     ap.add_argument("--init", help="checkpoint to fine-tune from")
+    ap.add_argument("--classes", type=Path, default=CLASSES_PATH, help="where to write the word list (the default is the American app's list)")
     ap.add_argument("--save-last", action="store_true", help="keep the final epoch instead of the best-val epoch")
     ap.add_argument("--threads", type=int, default=2)
     ap.add_argument("--epochs", type=int, default=300)
@@ -103,7 +105,7 @@ def main():
     loss_fn = nn.CrossEntropyLoss(label_smoothing=0.1)
     best = -1.0
     MODEL_DIR.mkdir(exist_ok=True)
-    CLASSES_PATH.write_text(json.dumps(classes))
+    a.classes.write_text(json.dumps(classes))
     for ep in range(a.epochs):
         net.train()
         for x, y in dl:

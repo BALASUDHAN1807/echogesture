@@ -21,7 +21,6 @@ import numpy as np
 from config import N_POINTS, POSE_IDX, POSE_VIS_MIN
 from features import normalize_sequence, resample
 
-ASPECT = 1920 / 1080      # INCLUDE videos are full HD
 MAX_FRAMES = 64           # twice what the model reads, so training can still vary the speed
 MOVED = [*POSE_IDX, *range(33, 75)]      # in the source: 33 body points, 21 left hand, 21 right hand
 
@@ -38,12 +37,17 @@ class NumbersOnly(pickle.Unpickler):
 
 
 def convert(raw):
-    """One video: {"keypoints" [frames, 75, 2 or 3], "confidences" [frames, 75]} -> [up to 64, 49, 3]."""
+    """One video: {"keypoints" [frames, 75, 3], "confidences" [frames, 75], "vid_shape" (height, width)} -> [up to 64, 49, 3].
+
+    The makers mixed up the two sides: x was multiplied by the height of the video and y by its width. Used as they are,
+    the points show people 3.2 times too tall, so both are first turned back into shares of the picture.
+    """
     d = NumbersOnly(io.BytesIO(raw)).load()
     points, sure = np.asarray(d["keypoints"], np.float32), np.asarray(d["confidences"], np.float32)
     if points.ndim != 3 or points.shape[1] != 75 or not len(points):
         raise ValueError(f"unexpected shape {points.shape}")
-    pts = points[:, MOVED, :2] * np.array([ASPECT, 1], np.float32)
+    height, width = (float(v) for v in d["vid_shape"])
+    pts = points[:, MOVED, :2] / np.array([height, width], np.float32) * np.array([width / height, 1], np.float32)
     mask = np.concatenate([sure[:, POSE_IDX] >= POSE_VIS_MIN, sure[:, 33:] > 0], axis=1)
     pts[~mask] = 0
     seq = normalize_sequence(pts, mask)

@@ -28,10 +28,14 @@ def runs(words, numbers):
     return run
 
 
+def take_numbers(paths):
+    return np.array([int(re.search(r"\d+", p.split("/")[-1])[0]) for p in paths])
+
+
 def split(paths, seed=7):
     """(training videos, test videos, words left out because only one run exists)."""
     words = np.array(["/".join(p.split("/")[:2]) for p in paths])
-    run = runs(words, np.array([int(re.search(r"\d+", p.split("/")[-1])[0]) for p in paths]))
+    run = runs(words, take_numbers(paths))
     rng, test, single = np.random.default_rng(seed), [], []
     for w in sorted(set(words)):
         its = sorted(set(run[words == w]))

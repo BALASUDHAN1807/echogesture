@@ -2,11 +2,15 @@
 
     python convert.py --calib ../data/train.npz                       # single model
     python convert.py --calib ../data/train.npz --ckpt "echonet_s*.pt"  # ensemble of seeds
-Writes models/echogesture_fp32.onnx and models/echogesture_int8.onnx
+Writes models/echogesture_fp32.onnx and models/echogesture_int8.onnx, the American model that the live app uses.
+Another model needs its own names, so that it does not replace the American one:
+    python convert.py --calib ../data/isl_app_train.npz --ckpt "isl/app_s*.pt" \
+        --classes models/isl/isl_classes.json --out models/isl/isl_int8.onnx
 """
 import argparse
 import json
 import os
+from pathlib import Path
 
 import numpy as np
 import torch
@@ -31,9 +35,13 @@ def main():
     ap.add_argument("--calib", required=True, help="landmark npz used to calibrate activation ranges")
     ap.add_argument("--ckpt", default="echonet.pt", help="checkpoint glob inside models/; several files = ensemble")
     ap.add_argument("--max-mb", type=float, default=20.0)
+    ap.add_argument("--classes", type=Path, default=CLASSES_PATH, help="word list that belongs to the checkpoints")
+    ap.add_argument("--out", type=Path, default=MODEL_PATH, help="name of the INT8 model, with int8 in it")
     a = ap.parse_args()
+    if "int8" not in a.out.name:
+        ap.error("--out needs int8 in its name")
 
-    classes = json.loads(CLASSES_PATH.read_text())
+    classes = json.loads(a.classes.read_text())
     ckpts = sorted(MODEL_DIR.glob(a.ckpt))
     assert ckpts, f"no checkpoints match models/{a.ckpt}"
     nets = []
@@ -44,12 +52,12 @@ def main():
     net = (Ensemble(nets) if len(nets) > 1 else nets[0]).eval()
     print("exporting", [c.name for c in ckpts])
 
-    fp32 = MODEL_DIR / "echogesture_fp32.onnx"
+    fp32 = a.out.with_name(a.out.name.replace("int8", "fp32"))
     torch.onnx.export(net, example_input(), str(fp32), input_names=["input"], output_names=["logits"],
                       opset_version=17, dynamo=False)
-    quantize_static(str(fp32), str(MODEL_PATH), Reader(load_sequences(a.calib)[0]), quant_format=QuantFormat.QDQ,
+    quantize_static(str(fp32), str(a.out), Reader(load_sequences(a.calib)[0]), quant_format=QuantFormat.QDQ,
                     activation_type=QuantType.QUInt8, weight_type=QuantType.QInt8, per_channel=True)
-    mb = os.path.getsize(MODEL_PATH) / 1e6
+    mb = os.path.getsize(a.out) / 1e6
     print(f"fp32 {os.path.getsize(fp32) / 1e6:.2f} MB -> int8 {mb:.2f} MB")
     assert mb < a.max_mb, f"model is {mb:.1f} MB, over the {a.max_mb} MB budget"
 

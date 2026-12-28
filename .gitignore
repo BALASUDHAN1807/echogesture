@@ -5,3 +5,5 @@ data/*
 *.pt
 web/node_modules/
 web/dist/
+# can be made again from the checkpoints with src/convert.py
+src/models/isl/isl_fp32.onnx
