@@ -6,6 +6,8 @@ Saves models/echonet.pt (best validation top-1) and models/classes.json
 Final ensemble (train+val, fixed schedule, one model per seed):
     for s in 1 2 3 4 5; do python train.py --train ../data/train.npz --also-train ../data/val.npz \
         --val ../data/val.npz --save-last --seed $s --out echonet_s$s.pt; done
+Fine-tuning on another sign language: add --init models/<checkpoint>.pt. Everything the first model learned about
+movement is kept as the starting point, and only the last layer (one output for each word) starts fresh.
 (with --also-train the printed val accuracy is on data the model has seen - ignore it.)
 """
 import argparse
@@ -49,12 +51,21 @@ def top1(net, X, y):
         return (net(X).argmax(1).numpy() == y).mean()
 
 
+def start_from(net, path):
+    """Copy every layer except the word layer from an earlier checkpoint."""
+    old = {k: v for k, v in torch.load(path, map_location="cpu", weights_only=True).items() if not k.startswith("head.")}
+    missing, unknown = net.load_state_dict(old, strict=False)
+    if unknown or any(not k.startswith("head.") for k in missing):
+        raise SystemExit(f"{path} has a different design from this model")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--train", required=True)
     ap.add_argument("--val", required=True)
     ap.add_argument("--also-train", nargs="*", default=[], help="extra npz files merged into the training set")
     ap.add_argument("--out", default="echonet.pt", help="checkpoint file name inside models/")
+    ap.add_argument("--init", help="checkpoint to fine-tune from")
     ap.add_argument("--save-last", action="store_true", help="keep the final epoch instead of the best-val epoch")
     ap.add_argument("--threads", type=int, default=2)
     ap.add_argument("--epochs", type=int, default=300)
@@ -82,8 +93,13 @@ def main():
     dl = torch.utils.data.DataLoader(TrainDS(tr_s, tr_y), batch_size=a.bs, shuffle=True, drop_last=True)
     net = EchoNet(len(classes))
     print("params:", sum(p.numel() for p in net.parameters()))
-    opt = torch.optim.AdamW(net.parameters(), lr=a.lr, weight_decay=a.wd)
-    sched = torch.optim.lr_scheduler.OneCycleLR(opt, a.lr, total_steps=a.epochs * len(dl), pct_start=0.1)
+    groups = [{"params": net.parameters(), "lr": a.lr}]
+    if a.init:                                      # learned layers move slowly, the new word layer at full speed
+        start_from(net, a.init)
+        body = [p for n, p in net.named_parameters() if not n.startswith("head.")]
+        groups = [{"params": body, "lr": a.lr / 3}, {"params": net.head.parameters(), "lr": a.lr}]
+    opt = torch.optim.AdamW(groups, weight_decay=a.wd)
+    sched = torch.optim.lr_scheduler.OneCycleLR(opt, [g["lr"] for g in groups], total_steps=a.epochs * len(dl), pct_start=0.1)
     loss_fn = nn.CrossEntropyLoss(label_smoothing=0.1)
     best = -1.0
     MODEL_DIR.mkdir(exist_ok=True)

@@ -1,0 +1,15 @@
+260 classes, 3380 train / 896 val clips
+params: 347012
+epoch  10  loss 4.004  val top1 0.501  best 0.501
+epoch  20  loss 3.696  val top1 0.641  best 0.647
+epoch  30  loss 1.323  val top1 0.670  best 0.679
+epoch  40  loss 1.375  val top1 0.670  best 0.696
+epoch  50  loss 1.296  val top1 0.680  best 0.702
+epoch  60  loss 1.702  val top1 0.714  best 0.714
+epoch  70  loss 1.610  val top1 0.741  best 0.741
+epoch  80  loss 1.727  val top1 0.725  best 0.741
+epoch  90  loss 1.078  val top1 0.743  best 0.743
+epoch 100  loss 1.098  val top1 0.728  best 0.743
+epoch 110  loss 1.496  val top1 0.738  best 0.743
+epoch 120  loss 2.986  val top1 0.738  best 0.743
+best val top1 0.7433
