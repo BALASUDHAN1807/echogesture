@@ -8,12 +8,6 @@ Nothing leaves the device and no raw frames are stored; only landmark vectors ex
 python3.11 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 ```
-Docker (inference only):
-```bash
-docker build -t echogesture .
-docker run --rm -v $PWD/../clips:/clips echogesture python main.py --clips /clips --out /out/predictions.jsonl
-```
-
 ## Run inference
 ```python
 from main import predict
@@ -87,6 +81,11 @@ Known limits, stated plainly:
 
 The second model in `models/isl/` has its own scripts (`prepare_include.py`, `split_include.py`, `choose_words.py`, `measure_isl.py`).
 The steps and results are in [`../ISL.md`](../ISL.md). `predict()` in `main.py` still reads American signs.
+
+## Desktop app
+
+The app in `desktop/` is started with `python app.py` from the main folder. See the [main README](../README.md).
+`check_live.py` plays real videos through the app's own code and measures how often it is right.
 
 ## Design
 - **Pose-invariant features:** 7 upper-body joints + 21 landmarks per hand (2D). Centred on the mid-shoulder point, scaled by shoulder width, rotated to the shoulder line. Extra channels: wrist-centred hand shape, presence flags, frame-to-frame velocity (289 values per frame, 32 frames per clip).

@@ -24,6 +24,22 @@ def _get_holistic():
     return _holistic
 
 
+def points_in(result, aspect):
+    """One MediaPipe result -> pts [49, 2] and mask [49]. x is multiplied by width / height, so distances are true."""
+    pts, mask = np.zeros((N_POINTS, 2), np.float32), np.zeros(N_POINTS, bool)
+    if result.pose_landmarks:
+        for j, k in enumerate(POSE_IDX):
+            lm = result.pose_landmarks.landmark[k]
+            if lm.visibility >= POSE_VIS_MIN:
+                pts[j] = (lm.x * aspect, lm.y)
+                mask[j] = True
+    for sl, hand in ((L_HAND, result.left_hand_landmarks), (R_HAND, result.right_hand_landmarks)):
+        if hand:
+            pts[sl] = [(lm.x * aspect, lm.y) for lm in hand.landmark]
+            mask[sl] = True
+    return pts, mask
+
+
 def extract_raw(video_path, n_frames=T):
     """Run MediaPipe on up to n_frames uniformly sampled frames (None = every frame).
 
@@ -43,20 +59,7 @@ def extract_raw(video_path, n_frames=T):
             break
         if keep is None or i in keep:
             h, w = frame.shape[:2]
-            asp = w / h
-            res = hol.process(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
-            pts = np.zeros((N_POINTS, 2), np.float32)
-            mask = np.zeros(N_POINTS, bool)
-            if res.pose_landmarks:
-                for j, k in enumerate(POSE_IDX):
-                    lm = res.pose_landmarks.landmark[k]
-                    if lm.visibility >= POSE_VIS_MIN:
-                        pts[j] = (lm.x * asp, lm.y)
-                        mask[j] = True
-            for sl, hand in ((L_HAND, res.left_hand_landmarks), (R_HAND, res.right_hand_landmarks)):
-                if hand:
-                    pts[sl] = [(lm.x * asp, lm.y) for lm in hand.landmark]
-                    mask[sl] = True
+            pts, mask = points_in(hol.process(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)), w / h)
             P.append(pts)
             M.append(mask)
         i += 1

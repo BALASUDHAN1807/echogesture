@@ -1,0 +1,5 @@
+signs,test,clips,top1_percent,top3_percent,clear_answers_percent,clear_answers_right_percent,no_sign_found
+american,"32 even pictures per clip",258,83.7,93.8,77.9,96.0,0
+american,"live start and stop detection, 12.5 pictures a second",258,84.9,92.2,77.1,96.5,4
+indian,"32 even pictures per clip",498,92.0,97.2,70.1,97.1,0
+indian,"live start and stop detection, 12.5 pictures a second",498,84.7,91.6,67.7,95.5,30

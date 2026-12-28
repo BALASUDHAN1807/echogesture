@@ -18,5 +18,5 @@ def test_people_are_not_stretched():
     share[:, 11], share[:, 12] = (0.57, 0.40), (0.43, 0.42)      # shoulders, a little tilted
     stored = np.dstack([share * [H, W], np.zeros((40, 75))])      # as in the download: the sides are mixed up
     got = convert(pickle.dumps({"keypoints": stored, "confidences": np.ones((40, 75)), "vid_shape": (H, W)}))
-    camera = share[:, MOVED] * np.array([W / H, 1], np.float32)      # what src/features.py and web/js/features.js make of it
+    camera = share[:, MOVED] * np.array([W / H, 1], np.float32)      # what src/features.py makes of it
     np.testing.assert_allclose(got, normalize_sequence(camera, np.ones((40, 49), bool)), atol=1e-3)

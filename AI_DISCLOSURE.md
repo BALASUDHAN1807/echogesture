@@ -12,8 +12,8 @@
 - Found the training data, ran landmark extraction, training, quantization and evaluation, and produced
   `results/results.csv` and `results/predictions_wlasl100_test.jsonl`.
 - Made the demo video and the presentation in `docs/`.
-- Built the web app in `web/` (December 2026): the browser version of the feature code, the start and stop detection,
-  the screens, the tests and the browser measurements.
+- Built a web version of the app (December 2026), and then rewrote it as the desktop app in `src/desktop/`, only in Python:
+  the start and stop detection, the screens, the tests and the measurements.
 - Added Indian Sign Language (December 2026): prepared the INCLUDE points, found and fixed the mixed-up picture sides in them,
   chose and joined the words, trained and converted the model, checked it on the real videos, and built the language choice.
   No ISL signer has checked the words yet.
@@ -33,7 +33,7 @@
   https://zenodo.org/records/4010759
 - **OpenHands** (AI4Bharat): MediaPipe points for the INCLUDE videos, CC BY 4.0, https://zenodo.org/records/6674324
 - **SPOTER supplementary data** (Boháček and Hrúz, 2022): public 2D landmark files for WLASL100.
-- PyTorch, ONNX and ONNX Runtime for training and inference.
+- PyTorch, ONNX and ONNX Runtime for training and inference, OpenCV for video, and PySide6 (Qt) for the window.
 
 No pretrained sign-language recognition model was used. The American classifier was trained from
 scratch, and the Indian one was fine-tuned from an earlier model of this project.

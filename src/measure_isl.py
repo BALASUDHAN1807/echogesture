@@ -10,10 +10,10 @@ import numpy as np
 
 from augment import degrade
 from config import MODEL_DIR
+from desktop.verdict import SURE
 from features import load_sequences, resample, to_model_input
 from main import predict_from_features
 
-SURE = 0.4      # the same limit as web/js/verdict.js
 
 
 def measure(seqs, truth, model, harsh=False):

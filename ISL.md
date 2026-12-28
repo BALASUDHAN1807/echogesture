@@ -1,7 +1,7 @@
 # Indian Sign Language: where the work stands (28 December 2026)
 
 EchoGesture also knows Indian Sign Language (ISL): a model for 151 words and a language choice in the app.
-It was merged into `main` for https://echogesture.vercel.app on 28 December 2026.
+The app is a desktop app in Python: see the [main README](README.md).
 
 ## Results
 498 test videos of 151 words. The runs of takes in the test were never used for training or for choosing words.
@@ -11,13 +11,13 @@ It was merged into `main` for https://echogesture.vercel.app on 28 December 2026
 | Dataset points, before INT8 | 92.6 % | 98.0 % | 73.3 % | 97.3 % |
 | Dataset points, INT8 | 92.4 % | 97.6 % | 73.5 % | 97.0 % |
 | Dataset points, INT8, harsh conditions | 84.3 % | 94.8 % | 60.2 % | 95.3 % |
-| **Real videos in the app, whole clip** | **91.2 %** | 96.8 % | 71.1 % | 97.7 % |
-| **Real videos in the app, live** | **83.5 %** | 90.8 % | 66.1 % | 95.1 % |
+| **Real videos in the app, whole clip** | **92.0 %** | 97.2 % | 70.1 % | 97.1 % |
+| **Real videos in the app, live** | **84.7 %** | 91.6 % | 67.7 % | 95.5 % |
 
 How to read these numbers:
 - They are for 151 words that the model can tell apart. The hardest words were left out, so don't compare them with a score on all words.
 - The same few people sign in many videos, and the dataset does not say who. They are probably in training and test, so new people will get a lower score. That has not been measured.
-- Live, no sign was found in 33 videos, mostly because the tracker lost the small hands in these full-body videos.
+- Live, no sign was found in 30 videos, mostly because the tracker lost the small hands in these full-body videos.
 - Harsh conditions cost 8.1 points. The American model loses 1.9.
 - Book, Location, Photograph, Tool and Wide were never right on the dataset points. They stay in the score, and the app calls them hard.
 
@@ -49,7 +49,7 @@ The limits were set before the results were seen. All numbers are in `src/models
 - `src/prepare_include.py`, `src/split_include.py`, `src/choose_words.py`: from the download to the training and test files
 - `src/train.py`, `src/convert.py`, `src/measure_isl.py`: training, INT8 and the score
 - `src/models/isl/`: `isl_int8.onnx` and `isl_classes.json` (what the app uses), `app_s*.pt` (its four models), `words.json`, `pretrained_wlasl.pt` (the start for fine-tuning)
-- `web/tests/check_videos.mjs`: plays real videos through the app's own code in Chrome
+- `src/check_live.py`: plays real videos through the app's own code. The numbers are in `results/app_results.csv`
 
 ## Do it again
     cd src
@@ -72,4 +72,4 @@ Always give `--classes` and `--out`: without them the scripts write the files of
 ## Next
 1. Ask someone who knows ISL to check the 151 words and the two joined pairs.
 2. Try the app with people who are not in the dataset, at a normal distance from a camera, and on a phone.
-3. Later: find signs also when the tracker loses the hand for a moment (`web/js/detector.js`). Test American signs again after that change.
+3. Later: find signs also when the tracker loses the hand for a moment (`src/desktop/detector.py`). Test American signs again after that change.
