@@ -1,7 +1,7 @@
 import { SignDetector, advice } from "./detector.js";
 import { SignModel } from "./model.js";
 import { STEPS } from "./features.js";
-import { moveTo } from "./seek.js";
+import { moveTo, openVideo } from "./video.js";
 import { Tracker } from "./tracker.js";
 import { COLORS, drawRings, drawTrace, traceOf } from "./trace.js";
 import { judge, name } from "./verdict.js";
@@ -138,7 +138,13 @@ async function turnOn() {
     if (!stream) return undefined; // turned off while loading
     stream.getVideoTracks()[0].addEventListener("ended", () => trouble("The camera stopped. Turn it on again to go on."));
     video.srcObject = stream;
-    await video.play();
+    try {
+      await video.play();
+    } catch (error) {
+      console.error(error);
+      return trouble("The camera picture didn't start. Try again. On a phone, turn off low power mode first.");
+    }
+    if (!stream) return undefined; // it stopped while starting
     stage.classList.remove("plain");
     stage.style.aspectRatio = `${video.videoWidth} / ${video.videoHeight}`;
     engine.tracker.reset();
@@ -344,12 +350,7 @@ async function readFile(file) {
   const url = URL.createObjectURL(file);
   try {
     try { await load(); } catch (error) { console.error(error); trouble(LOADING_FAILED); return; }
-    const opened = await new Promise((resolve) => {
-      video.onloadeddata = () => resolve(true);
-      video.onerror = () => resolve(false);
-      video.src = url;
-    });
-    if (!opened || !video.videoWidth) { trouble("This browser can't open that file. Try an MP4 or WebM video."); return; }
+    if (!(await openVideo(video, url)) || !video.videoWidth) { trouble("This browser can't open that file. Try an MP4 or WebM video."); return; }
     if (!Number.isFinite(video.duration) || video.duration > 12) { trouble("That video is too long. Use a clip with one sign, up to 12 seconds."); return; }
     stage.classList.add("plain");
     stage.style.aspectRatio = `${video.videoWidth} / ${video.videoHeight}`;
@@ -377,7 +378,6 @@ async function readFile(file) {
     console.error(error);
     trouble("The video couldn't be read. Try another file, or reload the page.");
   } finally {
-    video.onloadeddata = video.onerror = null;
     URL.revokeObjectURL(url);
     $("strip").hidden = !stream;
     $("timer").hidden = false;
@@ -426,6 +426,8 @@ $("speak").addEventListener("click", () => {
   speechSynthesis.speak(Object.assign(new SpeechSynthesisUtterance($("line").textContent), { lang: "en-US" }));
 });
 $("clear").addEventListener("click", () => { if (window.confirm("Delete all your drawings? This can't be undone.")) { progress.clear(); listWords(); } });
+// Turning a phone changes the shape of the camera picture
+video.addEventListener("resize", () => { if (stream) stage.style.aspectRatio = `${video.videoWidth} / ${video.videoHeight}`; });
 window.addEventListener("pagehide", () => stream?.getTracks().forEach((track) => track.stop()));
 
 let kept = null;

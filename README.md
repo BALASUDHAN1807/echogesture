@@ -6,6 +6,8 @@ EchoGesture knows 100 words of American Sign Language and 151 words of Indian Si
 
 ![The app says yes to the sign for help, and shows the hands' path](docs/app.png)
 
+![The words page in Indian mode, with the paths of the hands for 24 collected signs](docs/app-indian.png)
+
 ## The problem
 
 People who learn sign language mostly practise alone, with nobody to say whether a sign was right. EchoGesture gives that answer in a second or two, without sending a video of you to anyone.

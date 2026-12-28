@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { Progress, nextWord } from "../js/store.js";
-import { moveTo } from "../js/seek.js";
+import { moveTo, openVideo } from "../js/video.js";
 import { traceOf } from "../js/trace.js";
 import { SURE, judge } from "../js/verdict.js";
 
@@ -70,6 +70,24 @@ for (const [event, there] of [["seeked", true], ["error", false], ["emptied", fa
     assert.equal(video.currentTime, 1.5);
   });
 }
+
+/** Answers a new address with one event, or not at all, and finds its real length when someone goes past the end. */
+class FakeVideo extends EventTarget {
+  constructor(answer, duration) { super(); Object.assign(this, { answer, length: duration, duration: NaN, error: null }); }
+  later(event, change = () => {}) { setTimeout(() => { change(); this.dispatchEvent(new Event(event)); }, 5); }
+  set src(_) { if (this.answer) this.later(this.answer, () => { this.duration = this.length; }); }
+  set currentTime(time) { this.later("seeked", () => { if (time > this.duration || this.duration === Infinity) this.duration = 2.5; }); }
+}
+test("opening a file ends in yes or no, never in waiting", async () => {
+  assert.equal(await openVideo(new FakeVideo("loadedmetadata", 2), "a", 60), true);
+  assert.equal(await openVideo(new FakeVideo("error"), "a", 60), false);
+  assert.equal(await openVideo(new FakeVideo(null), "a", 60), false);
+});
+test("a video that doesn't say how long it is gets measured", async () => {
+  const video = new FakeVideo("loadedmetadata", Infinity);
+  assert.equal(await openVideo(video, "a", 60), true);
+  assert.equal(video.duration, 2.5);
+});
 
 const { languages } = JSON.parse(await readFile(new URL("../settings.json", import.meta.url)));
 const folders = { asl: "../../src/models/", isl: "../../src/models/isl/" };

@@ -31,6 +31,7 @@ camera or file -> MediaPipe Holistic -> 49 points per picture -> start and end o
 | `js/model.js` | Runs `src/models/echogesture_int8.onnx` (American) or `src/models/isl/isl_int8.onnx` (Indian). A model is downloaded when it is first needed |
 | `js/verdict.js` | Decides what to say: yes, close, another word, or not sure |
 | `js/trace.js` | Draws the sign as echoes of the hands |
+| `js/video.js` | Opens a video file and moves through it, and notices when a file is damaged or closed |
 | `js/store.js` | Keeps progress in this browser, for each language apart |
 | `settings.json` | For each language: the model, easy and hard words, help link and notes |
 | `js/app.js` | The screens |
