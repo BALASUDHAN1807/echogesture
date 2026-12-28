@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { Progress, nextWord } from "../js/store.js";
+import { moveTo } from "../js/seek.js";
 import { traceOf } from "../js/trace.js";
 import { SURE, judge } from "../js/verdict.js";
 
@@ -60,6 +61,15 @@ test("each language keeps its own progress, also for words that both have", () =
   other.clear();
   assert.equal(new Progress(["DOG"], store, KEY).count, 1);
 });
+
+for (const [event, there] of [["seeked", true], ["error", false], ["emptied", false], [null, false]]) {
+  test(`a video that ${event ? `says "${event}"` : "says nothing"} never leaves the app waiting`, async () => {
+    const video = new EventTarget();
+    if (event) setTimeout(() => video.dispatchEvent(new Event(event)), 5);
+    assert.equal(await moveTo(video, 1.5, 40), there);
+    assert.equal(video.currentTime, 1.5);
+  });
+}
 
 const { languages } = JSON.parse(await readFile(new URL("../settings.json", import.meta.url)));
 const folders = { asl: "../../src/models/", isl: "../../src/models/isl/" };

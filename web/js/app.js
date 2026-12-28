@@ -1,6 +1,7 @@
 import { SignDetector, advice } from "./detector.js";
 import { SignModel } from "./model.js";
 import { STEPS } from "./features.js";
+import { moveTo } from "./seek.js";
 import { Tracker } from "./tracker.js";
 import { COLORS, drawRings, drawTrace, traceOf } from "./trace.js";
 import { judge, name } from "./verdict.js";
@@ -152,6 +153,7 @@ async function turnOn() {
 }
 
 function turnOff() {
+  $("cover-message").textContent = stream ? "The camera is off." : "The video is closed.";
   stream?.getTracks().forEach((track) => track.stop());
   stream = timer = null;
   video.srcObject = null;
@@ -160,7 +162,6 @@ function turnOff() {
   overlay.getContext("2d").clearRect(0, 0, overlay.width, overlay.height);
   cover.hidden = false;
   $("strip").hidden = $("count").hidden = true;
-  $("cover-message").textContent = "The camera is off.";
   state("idle");
 }
 
@@ -361,10 +362,9 @@ async function readFile(file) {
     const frames = [];
     for (let i = 0; i < STEPS && video.src === url; i++) {
       say(`Reading the video: ${Math.round(((i + 1) / STEPS) * 100)}%`);
-      await new Promise((resolve) => {
-        video.onseeked = resolve;
-        video.currentTime = Math.min((i * video.duration) / (STEPS - 1), Math.max(video.duration - 0.04, 0));
-      });
+      const there = await moveTo(video, Math.min((i * video.duration) / (STEPS - 1), Math.max(video.duration - 0.04, 0)));
+      if (video.src !== url) return; // closed while reading
+      if (!there) { trouble("This video is damaged or not complete. Try another file."); return; }
       frames.push(await engine.tracker.read(video));
       paint(frames.map((frame) => ({ frame })));
     }
@@ -373,8 +373,11 @@ async function readFile(file) {
     say("Done. Choose another file or turn on the camera.");
     cover.hidden = false;
     $("cover-message").textContent = "Done. Try another file, or use your camera.";
+  } catch (error) {
+    console.error(error);
+    trouble("The video couldn't be read. Try another file, or reload the page.");
   } finally {
-    video.onloadeddata = video.onerror = video.onseeked = null;
+    video.onloadeddata = video.onerror = null;
     URL.revokeObjectURL(url);
     $("strip").hidden = !stream;
     $("timer").hidden = false;
