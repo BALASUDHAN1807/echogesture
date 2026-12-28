@@ -4,8 +4,6 @@ EchoGesture knows 100 words of American Sign Language and 151 words of Indian Si
 
 **Try it: https://echogesture.vercel.app** (about 27 MB the first time, then it also works without internet)
 
-> The live app has the American signs. The Indian signs are finished in this branch and not published yet: see [`ISL.md`](ISL.md).
-
 ![The app says yes to the sign for help, and shows the hands' path](docs/app.png)
 
 ## The problem

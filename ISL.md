@@ -1,7 +1,7 @@
 # Indian Sign Language: where the work stands (28 December 2026)
 
-This branch adds Indian Sign Language (ISL) to EchoGesture: a model for 151 words and a language choice in the app.
-**The live app on `main` still uses American signs only. Publish only after Balasudhan says yes.**
+EchoGesture also knows Indian Sign Language (ISL): a model for 151 words and a language choice in the app.
+It was merged into `main` for https://echogesture.vercel.app on 28 December 2026.
 
 ## Results
 498 test videos of 151 words. The runs of takes in the test were never used for training or for choosing words.
@@ -72,5 +72,4 @@ Always give `--classes` and `--out`: without them the scripts write the files of
 ## Next
 1. Ask someone who knows ISL to check the 151 words and the two joined pairs.
 2. Try the app with people who are not in the dataset, at a normal distance from a camera, and on a phone.
-3. When Balasudhan says yes: remove the "not published yet" note in `README.md`, merge into `main`, and test the live link in both languages.
-4. Later: find signs also when the tracker loses the hand for a moment (`web/js/detector.js`). Test American signs again after that change.
+3. Later: find signs also when the tracker loses the hand for a moment (`web/js/detector.js`). Test American signs again after that change.
