@@ -14,7 +14,7 @@ os.environ["QT_QPA_PLATFORM"] = "offscreen"
 os.environ.pop("QT_QPA_PLATFORM_PLUGIN_PATH", None)         # OpenCV points Qt to its own plugins on Linux
 pytest.importorskip("PySide6")
 
-from PySide6.QtTest import QTest  # noqa: E402
+from PySide6.QtCore import QEventLoop, QTimer  # noqa: E402
 from PySide6.QtWidgets import QApplication  # noqa: E402
 
 from desktop.window import Window  # noqa: E402
@@ -30,10 +30,17 @@ def window(tmp_path):
     app.processEvents()
 
 
+def pause(milliseconds):
+    """Like the running app. QTest.qWait would keep Python's other threads from working."""
+    loop = QEventLoop()
+    QTimer.singleShot(milliseconds, loop.quit)
+    loop.exec()
+
+
 def wait(test, seconds=60):
     end = time.time() + seconds
     while not test() and time.time() < end:
-        QTest.qWait(20)
+        pause(20)
     assert test()
 
 
