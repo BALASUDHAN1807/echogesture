@@ -1,0 +1,2009 @@
+{
+ "words": {
+  "ACTOR": [
+   "Jobs/98. Actor"
+  ],
+  "ANIMAL": [
+   "Animals/8. Animal"
+  ],
+  "AUTHOR": [
+   "Jobs/95. Author"
+  ],
+  "BAD": [
+   "Adjectives/95. bad"
+  ],
+  "BAG": [
+   "Home/45. Bag"
+  ],
+  "BATHROOM": [
+   "Home/32. Bathroom"
+  ],
+  "BEDROOM": [
+   "Home/30. Bedroom"
+  ],
+  "BICYCLE": [
+   "Means_of_Transportation/13. Bicycle"
+  ],
+  "BIG OR LARGE": [
+   "Adjectives/83. big large"
+  ],
+  "BILL": [
+   "Society/5. Bill"
+  ],
+  "BIRD": [
+   "Animals/4. Bird"
+  ],
+  "BLACK": [
+   "Colours/54. Black"
+  ],
+  "BOAT": [
+   "Means_of_Transportation/15. Boat"
+  ],
+  "BOOK": [
+   "Home/37. Book"
+  ],
+  "BOX": [
+   "Home/46. Box"
+  ],
+  "BOY": [
+   "People/77. Boy"
+  ],
+  "BROWN": [
+   "Colours/51. Brown"
+  ],
+  "BUS": [
+   "Means_of_Transportation/14. Bus"
+  ],
+  "CAMERA": [
+   "Electronics/58. Camera"
+  ],
+  "CAR": [
+   "Means_of_Transportation/11. Car"
+  ],
+  "CAT": [
+   "Animals/2. Cat"
+  ],
+  "CLOCK": [
+   "Electronics/51. Clock"
+  ],
+  "CLOTHING OR DRESS": [
+   "Clothes/38. Dress",
+   "Clothes/46. Clothing"
+  ],
+  "COLD OR WINTER": [
+   "Adjectives/88. cold",
+   "Seasons/63. Winter"
+  ],
+  "COMPUTER": [
+   "Electronics/55. Computer"
+  ],
+  "COOL": [
+   "Adjectives/90. cool"
+  ],
+  "COURT": [
+   "Places/23. Court"
+  ],
+  "COW": [
+   "Animals/5. Cow"
+  ],
+  "CROWD": [
+   "People/83. Crowd"
+  ],
+  "DAUGHTER": [
+   "People/59. Daughter"
+  ],
+  "DEATH": [
+   "Society/2. Death"
+  ],
+  "DOCTOR": [
+   "Jobs/87. Doctor"
+  ],
+  "DOG": [
+   "Animals/1. Dog"
+  ],
+  "DREAM": [
+   "Home/27. Dream"
+  ],
+  "DRY": [
+   "Adjectives/97. dry"
+  ],
+  "ELECTION": [
+   "Society/14. Election"
+  ],
+  "EVENING": [
+   "Days_and_Time/84. Evening"
+  ],
+  "EXERCISE": [
+   "Society/18. Exercise"
+  ],
+  "FAMILY": [
+   "People/68. Family"
+  ],
+  "FAN": [
+   "Electronics/53. Fan"
+  ],
+  "FAST": [
+   "Adjectives/86. fast"
+  ],
+  "FATHER": [
+   "People/61. Father"
+  ],
+  "FISH": [
+   "Animals/3. Fish"
+  ],
+  "FRIEND": [
+   "People/81. Friend"
+  ],
+  "GIRL": [
+   "People/78. Girl"
+  ],
+  "GOOD AFTERNOON": [
+   "Greetings/52. Good afternoon"
+  ],
+  "GOOD EVENING": [
+   "Greetings/53. Good evening"
+  ],
+  "GOOD NIGHT": [
+   "Greetings/54. Good night"
+  ],
+  "GRANDFATHER": [
+   "People/69. Grandfather"
+  ],
+  "GRANDMOTHER": [
+   "People/70. Grandmother"
+  ],
+  "GREY": [
+   "Colours/56. Grey"
+  ],
+  "GROUND": [
+   "Places/34. Ground"
+  ],
+  "HAPPY": [
+   "Adjectives/3. happy"
+  ],
+  "HAT": [
+   "Clothes/37. Hat"
+  ],
+  "HE": [
+   "Pronouns/42. he"
+  ],
+  "HEALTHY": [
+   "Adjectives/99. healthy"
+  ],
+  "HELLO": [
+   "Greetings/48. Hello"
+  ],
+  "HORSE": [
+   "Animals/7. Horse"
+  ],
+  "HOSPITAL": [
+   "Places/30. Hospital"
+  ],
+  "HOT": [
+   "Adjectives/87. hot"
+  ],
+  "HOUR": [
+   "Days_and_Time/79. Hour"
+  ],
+  "HOW ARE YOU": [
+   "Greetings/49. How are you"
+  ],
+  "HUSBAND": [
+   "People/71. Husband"
+  ],
+  "I": [
+   "Pronouns/40. I"
+  ],
+  "INDIA": [
+   "Places/33. India"
+  ],
+  "IT": [
+   "Pronouns/44. it"
+  ],
+  "JOB": [
+   "Jobs/99. Job"
+  ],
+  "KING": [
+   "People/73. King"
+  ],
+  "LAPTOP": [
+   "Electronics/56. Laptop"
+  ],
+  "LAWYER": [
+   "Jobs/86. Lawyer"
+  ],
+  "LIBRARY": [
+   "Places/29. Library"
+  ],
+  "LOCATION": [
+   "Places/36. Location"
+  ],
+  "LOCK": [
+   "Home/43. Lock"
+  ],
+  "LONG": [
+   "Adjectives/78. long"
+  ],
+  "LOUD": [
+   "Adjectives/1. loud"
+  ],
+  "MAN": [
+   "People/64. Man"
+  ],
+  "MANAGER": [
+   "Jobs/96. Manager"
+  ],
+  "MEDICINE": [
+   "Society/3. Medicine"
+  ],
+  "MONSOON": [
+   "Seasons/Ex. Monsoon"
+  ],
+  "MOTHER": [
+   "People/60. Mother"
+  ],
+  "NARROW": [
+   "Adjectives/82. narrow"
+  ],
+  "NEIGHBOUR": [
+   "People/76. Neighbour"
+  ],
+  "NEW": [
+   "Adjectives/91. new"
+  ],
+  "NEWSPAPER": [
+   "Society/15. Newspaper"
+  ],
+  "PAPER": [
+   "Home/42. Paper"
+  ],
+  "PARENT": [
+   "People/62. Parent"
+  ],
+  "PARK": [
+   "Places/27. Park"
+  ],
+  "PATIENT": [
+   "Jobs/88. Patient"
+  ],
+  "PEACE": [
+   "Society/12. Peace"
+  ],
+  "PHOTOGRAPH": [
+   "Home/35. Photograph"
+  ],
+  "PLANE": [
+   "Means_of_Transportation/10. Plane"
+  ],
+  "PLAYER": [
+   "People/82. Player"
+  ],
+  "PLEASED": [
+   "Greetings/56. Pleased"
+  ],
+  "POCKET": [
+   "Clothes/45. Pocket"
+  ],
+  "POLICE": [
+   "Jobs/92. Police"
+  ],
+  "PRESIDENT": [
+   "People/75. President"
+  ],
+  "PRICE": [
+   "Society/20. Price"
+  ],
+  "PRIEST": [
+   "Jobs/91. Priest"
+  ],
+  "QUEEN": [
+   "People/74. Queen"
+  ],
+  "QUIET": [
+   "Adjectives/2. quiet"
+  ],
+  "RACE (ETHNICITY)": [
+   "Society/8. Race (ethnicity)"
+  ],
+  "RADIO": [
+   "Electronics/60. Radio"
+  ],
+  "RELIGION": [
+   "Society/1. Religion"
+  ],
+  "RING": [
+   "Home/49. Ring"
+  ],
+  "SCHOOL": [
+   "Places/24. School"
+  ],
+  "SCREEN": [
+   "Electronics/57. Screen"
+  ],
+  "SEASON": [
+   "Seasons/65. Season"
+  ],
+  "SECRETARY": [
+   "Jobs/90. Secretary"
+  ],
+  "SHE": [
+   "Pronouns/43. she"
+  ],
+  "SHIRT": [
+   "Clothes/41. Shirt"
+  ],
+  "SHOES": [
+   "Clothes/44. Shoes"
+  ],
+  "SHORT": [
+   "Adjectives/79. short"
+  ],
+  "SICK": [
+   "Adjectives/98. sick"
+  ],
+  "SISTER": [
+   "People/67. Sister"
+  ],
+  "SKIRT": [
+   "Clothes/40. Skirt"
+  ],
+  "SMALL OR LITTLE": [
+   "Adjectives/84. small little"
+  ],
+  "SON": [
+   "People/58. Son"
+  ],
+  "SPORT": [
+   "Society/17. Sport"
+  ],
+  "STUDENT": [
+   "Jobs/85. Student"
+  ],
+  "SUIT": [
+   "Clothes/39. Suit"
+  ],
+  "SUMMER": [
+   "Seasons/61. Summer"
+  ],
+  "T-SHIRT": [
+   "Clothes/42. T-Shirt"
+  ],
+  "TABLE": [
+   "Home/24. Table"
+  ],
+  "TALL": [
+   "Adjectives/80. tall"
+  ],
+  "TEACHER": [
+   "Jobs/84. Teacher"
+  ],
+  "TEAM": [
+   "Society/7. Team"
+  ],
+  "TELEVISION": [
+   "Electronics/59. Television"
+  ],
+  "TEMPLE": [
+   "Places/31. Temple"
+  ],
+  "THANK YOU": [
+   "Greetings/55. Thank you"
+  ],
+  "THEY": [
+   "Pronouns/47. they"
+  ],
+  "TODAY": [
+   "Days_and_Time/73. Today"
+  ],
+  "TOOL": [
+   "Home/50. Tool"
+  ],
+  "TRAIN": [
+   "Means_of_Transportation/9. Train"
+  ],
+  "TRAIN STATION": [
+   "Places/21. Train Station"
+  ],
+  "TRAIN TICKET": [
+   "Means_of_Transportation/16. train ticket"
+  ],
+  "TRANSPORTATION": [
+   "Means_of_Transportation/17. Transportation"
+  ],
+  "TROUSERS": [
+   "Clothes/43. Pant"
+  ],
+  "TRUCK": [
+   "Means_of_Transportation/12. Truck"
+  ],
+  "UNIVERSITY": [
+   "Places/26. University"
+  ],
+  "WAITER": [
+   "Jobs/89. Waiter"
+  ],
+  "WAR": [
+   "Society/11. War"
+  ],
+  "WARM": [
+   "Adjectives/89. warm"
+  ],
+  "WE": [
+   "Pronouns/45. we"
+  ],
+  "WEDNESDAY": [
+   "Days_and_Time/69. Wednesday"
+  ],
+  "WHITE": [
+   "Colours/55. White"
+  ],
+  "WIDE": [
+   "Adjectives/81. wide"
+  ],
+  "WIFE": [
+   "People/72. Wife"
+  ],
+  "WINDOW": [
+   "Home/28. Window"
+  ],
+  "YEAR": [
+   "Days_and_Time/78. Year"
+  ],
+  "YOU (PLURAL)": [
+   "Pronouns/46. you (plural)"
+  ],
+  "YOUNG": [
+   "Adjectives/93. young"
+  ]
+ },
+ "checked_on_training_runs": {
+  "ACTOR": {
+   "kept": true,
+   "videos": 10,
+   "recall": 0.9,
+   "precision": 1.0
+  },
+  "ADULT": {
+   "kept": false,
+   "videos": 17,
+   "recall": 0.588,
+   "precision": 0.769
+  },
+  "AFTERNOON": {
+   "kept": false,
+   "videos": 10,
+   "recall": 0.6,
+   "precision": 0.4
+  },
+  "ALIVE": {
+   "kept": false,
+   "videos": 0,
+   "recall": 0.0,
+   "precision": 0.0
+  },
+  "ALRIGHT": {
+   "kept": false,
+   "videos": 17,
+   "recall": 0.529,
+   "precision": 0.692
+  },
+  "ANIMAL": {
+   "kept": true,
+   "videos": 18,
+   "recall": 0.944,
+   "precision": 0.944
+  },
+  "ARTIST": {
+   "kept": false,
+   "videos": 11,
+   "recall": 0.364,
+   "precision": 1.0
+  },
+  "ATTACK": {
+   "kept": false,
+   "videos": 10,
+   "recall": 0.4,
+   "precision": 1.0
+  },
+  "AUTHOR": {
+   "kept": true,
+   "videos": 10,
+   "recall": 1.0,
+   "precision": 1.0
+  },
+  "AUTUMN": {
+   "kept": false,
+   "videos": 11,
+   "recall": 0.0,
+   "precision": 0.0
+  },
+  "BABY": {
+   "kept": false,
+   "videos": 17,
+   "recall": 0.471,
+   "precision": 0.381
+  },
+  "BAD": {
+   "kept": true,
+   "videos": 18,
+   "recall": 0.667,
+   "precision": 0.8
+  },
+  "BAG": {
+   "kept": true,
+   "videos": 10,
+   "recall": 0.7,
+   "precision": 0.778
+  },
+  "BALL": {
+   "kept": false,
+   "videos": 11,
+   "recall": 0.364,
+   "precision": 0.364
+  },
+  "BANK": {
+   "kept": false,
+   "videos": 18,
+   "recall": 0.556,
+   "precision": 0.714
+  },
+  "BATHROOM": {
+   "kept": true,
+   "videos": 11,
+   "recall": 0.818,
+   "precision": 0.75
+  },
+  "BEAUTIFUL": {
+   "kept": false,
+   "videos": 0,
+   "recall": 0.0,
+   "precision": 0.0
+  },
+  "BED": {
+   "kept": false,
+   "videos": 10,
+   "recall": 0.1,
+   "precision": 1.0
+  },
+  "BEDROOM": {
+   "kept": true,
+   "videos": 10,
+   "recall": 0.9,
+   "precision": 0.818
+  },
+  "BICYCLE": {
+   "kept": true,
+   "videos": 17,
+   "recall": 0.882,
+   "precision": 0.652
+  },
+  "BIG OR LARGE": {
+   "kept": true,
+   "videos": 18,
+   "recall": 0.778,
+   "precision": 0.519
+  },
+  "BILL": {
+   "kept": true,
+   "videos": 11,
+   "recall": 0.909,
+   "precision": 0.833
+  },
+  "BIRD": {
+   "kept": true,
+   "videos": 22,
+   "recall": 1.0,
+   "precision": 1.0
+  },
+  "BLACK": {
+   "kept": true,
+   "videos": 17,
+   "recall": 0.941,
+   "precision": 0.889
+  },
+  "BLIND": {
+   "kept": false,
+   "videos": 0,
+   "recall": 0.0,
+   "precision": 0.0
+  },
+  "BLUE": {
+   "kept": false,
+   "videos": 17,
+   "recall": 0.235,
+   "precision": 0.154
+  },
+  "BOAT": {
+   "kept": true,
+   "videos": 18,
+   "recall": 0.778,
+   "precision": 0.875
+  },
+  "BOOK": {
+   "kept": true,
+   "videos": 10,
+   "recall": 0.7,
+   "precision": 0.583
+  },
+  "BOX": {
+   "kept": true,
+   "videos": 10,
+   "recall": 0.8,
+   "precision": 0.667
+  },
+  "BOY": {
+   "kept": true,
+   "videos": 18,
+   "recall": 0.722,
+   "precision": 0.867
+  },
+  "BROTHER": {
+   "kept": false,
+   "videos": 18,
+   "recall": 0.5,
+   "precision": 0.692
+  },
+  "BROWN": {
+   "kept": true,
+   "videos": 18,
+   "recall": 0.833,
+   "precision": 0.833
+  },
+  "BUS": {
+   "kept": true,
+   "videos": 17,
+   "recall": 1.0,
+   "precision": 0.895
+  },
+  "CAMERA": {
+   "kept": true,
+   "videos": 11,
+   "recall": 1.0,
+   "precision": 0.917
+  },
+  "CAR": {
+   "kept": true,
+   "videos": 18,
+   "recall": 1.0,
+   "precision": 0.857
+  },
+  "CARD": {
+   "kept": false,
+   "videos": 11,
+   "recall": 0.545,
+   "precision": 0.857
+  },
+  "CAT": {
+   "kept": true,
+   "videos": 17,
+   "recall": 1.0,
+   "precision": 0.944
+  },
+  "CELL PHONE": {
+   "kept": false,
+   "videos": 10,
+   "recall": 0.3,
+   "precision": 0.6
+  },
+  "CHAIR": {
+   "kept": false,
+   "videos": 10,
+   "recall": 0.2,
+   "precision": 0.167
+  },
+  "CHEAP": {
+   "kept": false,
+   "videos": 0,
+   "recall": 0.0,
+   "precision": 0.0
+  },
+  "CHILD": {
+   "kept": false,
+   "videos": 17,
+   "recall": 0.471,
+   "precision": 0.471
+  },
+  "CITY": {
+   "kept": false,
+   "videos": 16,
+   "recall": 0.5,
+   "precision": 0.667
+  },
+  "CLEAN": {
+   "kept": false,
+   "videos": 0,
+   "recall": 0.0,
+   "precision": 0.0
+  },
+  "CLOCK": {
+   "kept": true,
+   "videos": 11,
+   "recall": 0.727,
+   "precision": 1.0
+  },
+  "CLOTHING OR DRESS": {
+   "kept": true,
+   "videos": 34,
+   "recall": 0.882,
+   "precision": 0.769
+  },
+  "COLD OR WINTER": {
+   "kept": true,
+   "videos": 28,
+   "recall": 0.821,
+   "precision": 0.697
+  },
+  "COLOUR": {
+   "kept": false,
+   "videos": 17,
+   "recall": 0.588,
+   "precision": 0.714
+  },
+  "COMPUTER": {
+   "kept": true,
+   "videos": 10,
+   "recall": 0.8,
+   "precision": 1.0
+  },
+  "COOL": {
+   "kept": true,
+   "videos": 18,
+   "recall": 0.944,
+   "precision": 0.944
+  },
+  "COURT": {
+   "kept": true,
+   "videos": 18,
+   "recall": 0.944,
+   "precision": 0.944
+  },
+  "COW": {
+   "kept": true,
+   "videos": 18,
+   "recall": 1.0,
+   "precision": 1.0
+  },
+  "CROWD": {
+   "kept": true,
+   "videos": 17,
+   "recall": 1.0,
+   "precision": 1.0
+  },
+  "CURVED": {
+   "kept": false,
+   "videos": 0,
+   "recall": 0.0,
+   "precision": 0.0
+  },
+  "DAUGHTER": {
+   "kept": true,
+   "videos": 17,
+   "recall": 0.706,
+   "precision": 0.706
+  },
+  "DEAD": {
+   "kept": false,
+   "videos": 0,
+   "recall": 0.0,
+   "precision": 0.0
+  },
+  "DEAF": {
+   "kept": false,
+   "videos": 0,
+   "recall": 0.0,
+   "precision": 0.0
+  },
+  "DEATH": {
+   "kept": true,
+   "videos": 10,
+   "recall": 0.6,
+   "precision": 0.857
+  },
+  "DEEP": {
+   "kept": false,
+   "videos": 0,
+   "recall": 0.0,
+   "precision": 0.0
+  },
+  "DIRTY": {
+   "kept": false,
+   "videos": 0,
+   "recall": 0.0,
+   "precision": 0.0
+  },
+  "DOCTOR": {
+   "kept": true,
+   "videos": 11,
+   "recall": 0.818,
+   "precision": 0.75
+  },
+  "DOG": {
+   "kept": true,
+   "videos": 17,
+   "recall": 1.0,
+   "precision": 1.0
+  },
+  "DOOR": {
+   "kept": false,
+   "videos": 10,
+   "recall": 0.5,
+   "precision": 0.5
+  },
+  "DREAM": {
+   "kept": true,
+   "videos": 11,
+   "recall": 0.909,
+   "precision": 0.909
+  },
+  "DRY": {
+   "kept": true,
+   "videos": 18,
+   "recall": 0.611,
+   "precision": 0.647
+  },
+  "ELECTION": {
+   "kept": true,
+   "videos": 11,
+   "recall": 0.636,
+   "precision": 1.0
+  },
+  "ENERGY": {
+   "kept": false,
+   "videos": 11,
+   "recall": 0.364,
+   "precision": 0.667
+  },
+  "EVENING": {
+   "kept": true,
+   "videos": 10,
+   "recall": 0.7,
+   "precision": 0.538
+  },
+  "EXERCISE": {
+   "kept": true,
+   "videos": 11,
+   "recall": 1.0,
+   "precision": 0.733
+  },
+  "EXPENSIVE": {
+   "kept": false,
+   "videos": 0,
+   "recall": 0.0,
+   "precision": 0.0
+  },
+  "FAMILY": {
+   "kept": true,
+   "videos": 14,
+   "recall": 0.857,
+   "precision": 0.923
+  },
+  "FAMOUS": {
+   "kept": false,
+   "videos": 0,
+   "recall": 0.0,
+   "precision": 0.0
+  },
+  "FAN": {
+   "kept": true,
+   "videos": 12,
+   "recall": 0.917,
+   "precision": 0.647
+  },
+  "FAST": {
+   "kept": true,
+   "videos": 18,
+   "recall": 0.611,
+   "precision": 0.611
+  },
+  "FATHER": {
+   "kept": true,
+   "videos": 17,
+   "recall": 0.824,
+   "precision": 0.875
+  },
+  "FEMALE": {
+   "kept": false,
+   "videos": 0,
+   "recall": 0.0,
+   "precision": 0.0
+  },
+  "FISH": {
+   "kept": true,
+   "videos": 17,
+   "recall": 0.706,
+   "precision": 0.522
+  },
+  "FLAT": {
+   "kept": false,
+   "videos": 0,
+   "recall": 0.0,
+   "precision": 0.0
+  },
+  "FRIDAY": {
+   "kept": false,
+   "videos": 10,
+   "recall": 0.5,
+   "precision": 0.417
+  },
+  "FRIEND": {
+   "kept": true,
+   "videos": 17,
+   "recall": 0.647,
+   "precision": 0.688
+  },
+  "GIFT": {
+   "kept": false,
+   "videos": 10,
+   "recall": 0.0,
+   "precision": 0.0
+  },
+  "GIRL": {
+   "kept": true,
+   "videos": 17,
+   "recall": 0.706,
+   "precision": 0.6
+  },
+  "GOD": {
+   "kept": false,
+   "videos": 10,
+   "recall": 0.0,
+   "precision": 0.0
+  },
+  "GOOD": {
+   "kept": false,
+   "videos": 18,
+   "recall": 0.167,
+   "precision": 0.103
+  },
+  "GOOD AFTERNOON": {
+   "kept": true,
+   "videos": 18,
+   "recall": 1.0,
+   "precision": 1.0
+  },
+  "GOOD EVENING": {
+   "kept": true,
+   "videos": 18,
+   "recall": 0.833,
+   "precision": 0.833
+  },
+  "GOOD MORNING": {
+   "kept": false,
+   "videos": 17,
+   "recall": 0.294,
+   "precision": 0.417
+  },
+  "GOOD NIGHT": {
+   "kept": true,
+   "videos": 17,
+   "recall": 0.706,
+   "precision": 0.706
+  },
+  "GRANDFATHER": {
+   "kept": true,
+   "videos": 14,
+   "recall": 1.0,
+   "precision": 0.933
+  },
+  "GRANDMOTHER": {
+   "kept": true,
+   "videos": 14,
+   "recall": 0.714,
+   "precision": 1.0
+  },
+  "GREEN": {
+   "kept": false,
+   "videos": 17,
+   "recall": 0.294,
+   "precision": 0.625
+  },
+  "GREY": {
+   "kept": true,
+   "videos": 18,
+   "recall": 1.0,
+   "precision": 0.947
+  },
+  "GROUND": {
+   "kept": true,
+   "videos": 17,
+   "recall": 1.0,
+   "precision": 1.0
+  },
+  "GUN": {
+   "kept": false,
+   "videos": 11,
+   "recall": 0.182,
+   "precision": 0.167
+  },
+  "HAPPY": {
+   "kept": true,
+   "videos": 18,
+   "recall": 0.667,
+   "precision": 0.706
+  },
+  "HARD": {
+   "kept": false,
+   "videos": 0,
+   "recall": 0.0,
+   "precision": 0.0
+  },
+  "HAT": {
+   "kept": true,
+   "videos": 17,
+   "recall": 1.0,
+   "precision": 0.944
+  },
+  "HE": {
+   "kept": true,
+   "videos": 17,
+   "recall": 0.706,
+   "precision": 0.857
+  },
+  "HEALTHY": {
+   "kept": true,
+   "videos": 18,
+   "recall": 0.833,
+   "precision": 1.0
+  },
+  "HEAVY": {
+   "kept": false,
+   "videos": 0,
+   "recall": 0.0,
+   "precision": 0.0
+  },
+  "HELLO": {
+   "kept": true,
+   "videos": 18,
+   "recall": 0.778,
+   "precision": 0.778
+  },
+  "HIGH": {
+   "kept": false,
+   "videos": 0,
+   "recall": 0.0,
+   "precision": 0.0
+  },
+  "HORSE": {
+   "kept": true,
+   "videos": 17,
+   "recall": 0.706,
+   "precision": 0.632
+  },
+  "HOSPITAL": {
+   "kept": true,
+   "videos": 16,
+   "recall": 1.0,
+   "precision": 0.842
+  },
+  "HOT": {
+   "kept": true,
+   "videos": 18,
+   "recall": 0.778,
+   "precision": 0.778
+  },
+  "HOUR": {
+   "kept": true,
+   "videos": 11,
+   "recall": 1.0,
+   "precision": 0.579
+  },
+  "HOUSE": {
+   "kept": false,
+   "videos": 16,
+   "recall": 0.5,
+   "precision": 0.889
+  },
+  "HOW ARE YOU": {
+   "kept": true,
+   "videos": 18,
+   "recall": 1.0,
+   "precision": 0.857
+  },
+  "HUSBAND": {
+   "kept": true,
+   "videos": 17,
+   "recall": 0.765,
+   "precision": 0.684
+  },
+  "I": {
+   "kept": true,
+   "videos": 18,
+   "recall": 0.833,
+   "precision": 0.75
+  },
+  "INDIA": {
+   "kept": true,
+   "videos": 17,
+   "recall": 0.882,
+   "precision": 0.938
+  },
+  "IT": {
+   "kept": true,
+   "videos": 18,
+   "recall": 0.722,
+   "precision": 0.722
+  },
+  "JOB": {
+   "kept": true,
+   "videos": 11,
+   "recall": 0.909,
+   "precision": 0.769
+  },
+  "KEY": {
+   "kept": false,
+   "videos": 10,
+   "recall": 0.2,
+   "precision": 0.286
+  },
+  "KING": {
+   "kept": true,
+   "videos": 17,
+   "recall": 0.824,
+   "precision": 0.824
+  },
+  "KITCHEN": {
+   "kept": false,
+   "videos": 11,
+   "recall": 0.455,
+   "precision": 0.714
+  },
+  "LAMP": {
+   "kept": false,
+   "videos": 10,
+   "recall": 0.4,
+   "precision": 0.364
+  },
+  "LAPTOP": {
+   "kept": true,
+   "videos": 11,
+   "recall": 1.0,
+   "precision": 1.0
+  },
+  "LAWYER": {
+   "kept": true,
+   "videos": 11,
+   "recall": 0.909,
+   "precision": 0.833
+  },
+  "LETTER": {
+   "kept": false,
+   "videos": 11,
+   "recall": 0.091,
+   "precision": 0.5
+  },
+  "LIBRARY": {
+   "kept": true,
+   "videos": 16,
+   "recall": 0.625,
+   "precision": 0.625
+  },
+  "LIGHT": {
+   "kept": false,
+   "videos": 0,
+   "recall": 0.0,
+   "precision": 0.0
+  },
+  "LOCATION": {
+   "kept": true,
+   "videos": 18,
+   "recall": 0.944,
+   "precision": 0.85
+  },
+  "LOCK": {
+   "kept": true,
+   "videos": 11,
+   "recall": 0.636,
+   "precision": 0.7
+  },
+  "LONG": {
+   "kept": true,
+   "videos": 18,
+   "recall": 1.0,
+   "precision": 0.72
+  },
+  "LOOSE": {
+   "kept": false,
+   "videos": 0,
+   "recall": 0.0,
+   "precision": 0.0
+  },
+  "LOUD": {
+   "kept": true,
+   "videos": 18,
+   "recall": 0.667,
+   "precision": 0.522
+  },
+  "LOW": {
+   "kept": false,
+   "videos": 0,
+   "recall": 0.0,
+   "precision": 0.0
+  },
+  "MALE": {
+   "kept": false,
+   "videos": 0,
+   "recall": 0.0,
+   "precision": 0.0
+  },
+  "MAN": {
+   "kept": true,
+   "videos": 17,
+   "recall": 0.765,
+   "precision": 0.929
+  },
+  "MANAGER": {
+   "kept": true,
+   "videos": 10,
+   "recall": 0.6,
+   "precision": 1.0
+  },
+  "MARKET": {
+   "kept": false,
+   "videos": 17,
+   "recall": 0.294,
+   "precision": 0.417
+  },
+  "MARRIAGE": {
+   "kept": false,
+   "videos": 10,
+   "recall": 0.1,
+   "precision": 0.333
+  },
+  "MEAN": {
+   "kept": false,
+   "videos": 0,
+   "recall": 0.0,
+   "precision": 0.0
+  },
+  "MEDICINE": {
+   "kept": true,
+   "videos": 10,
+   "recall": 0.6,
+   "precision": 0.5
+  },
+  "MINUTE": {
+   "kept": false,
+   "videos": 10,
+   "recall": 0.0,
+   "precision": 0.0
+  },
+  "MONDAY": {
+   "kept": false,
+   "videos": 11,
+   "recall": 0.818,
+   "precision": 0.45
+  },
+  "MONEY": {
+   "kept": false,
+   "videos": 11,
+   "recall": 0.0,
+   "precision": 0.0
+  },
+  "MONSOON": {
+   "kept": true,
+   "videos": 11,
+   "recall": 0.909,
+   "precision": 1.0
+  },
+  "MONTH": {
+   "kept": false,
+   "videos": 10,
+   "recall": 0.3,
+   "precision": 0.273
+  },
+  "MORNING": {
+   "kept": false,
+   "videos": 10,
+   "recall": 0.7,
+   "precision": 0.438
+  },
+  "MOTHER": {
+   "kept": true,
+   "videos": 17,
+   "recall": 0.824,
+   "precision": 0.583
+  },
+  "MOUSE": {
+   "kept": false,
+   "videos": 17,
+   "recall": 0.529,
+   "precision": 0.643
+  },
+  "NARROW": {
+   "kept": true,
+   "videos": 18,
+   "recall": 0.778,
+   "precision": 0.737
+  },
+  "NEIGHBOUR": {
+   "kept": true,
+   "videos": 17,
+   "recall": 0.941,
+   "precision": 0.8
+  },
+  "NEW": {
+   "kept": true,
+   "videos": 18,
+   "recall": 0.833,
+   "precision": 0.882
+  },
+  "NEWSPAPER": {
+   "kept": true,
+   "videos": 10,
+   "recall": 1.0,
+   "precision": 1.0
+  },
+  "NIGHT": {
+   "kept": false,
+   "videos": 11,
+   "recall": 0.0,
+   "precision": 0.0
+  },
+  "OFFICE": {
+   "kept": false,
+   "videos": 16,
+   "recall": 0.0,
+   "precision": 0.0
+  },
+  "OLD": {
+   "kept": false,
+   "videos": 18,
+   "recall": 0.5,
+   "precision": 1.0
+  },
+  "ORANGE": {
+   "kept": false,
+   "videos": 17,
+   "recall": 0.529,
+   "precision": 0.643
+  },
+  "PAGE": {
+   "kept": false,
+   "videos": 10,
+   "recall": 0.4,
+   "precision": 0.5
+  },
+  "PAINT": {
+   "kept": false,
+   "videos": 11,
+   "recall": 0.364,
+   "precision": 0.333
+  },
+  "PAPER": {
+   "kept": true,
+   "videos": 11,
+   "recall": 0.909,
+   "precision": 1.0
+  },
+  "PARENT": {
+   "kept": true,
+   "videos": 17,
+   "recall": 0.824,
+   "precision": 0.824
+  },
+  "PARK": {
+   "kept": true,
+   "videos": 18,
+   "recall": 0.944,
+   "precision": 0.81
+  },
+  "PATIENT": {
+   "kept": true,
+   "videos": 10,
+   "recall": 0.6,
+   "precision": 0.667
+  },
+  "PEACE": {
+   "kept": true,
+   "videos": 11,
+   "recall": 1.0,
+   "precision": 1.0
+  },
+  "PEN": {
+   "kept": false,
+   "videos": 11,
+   "recall": 0.091,
+   "precision": 0.143
+  },
+  "PENCIL": {
+   "kept": false,
+   "videos": 10,
+   "recall": 0.0,
+   "precision": 0.0
+  },
+  "PHOTOGRAPH": {
+   "kept": true,
+   "videos": 11,
+   "recall": 0.636,
+   "precision": 0.875
+  },
+  "PINK": {
+   "kept": false,
+   "videos": 17,
+   "recall": 0.588,
+   "precision": 0.4
+  },
+  "PLANE": {
+   "kept": true,
+   "videos": 19,
+   "recall": 1.0,
+   "precision": 0.95
+  },
+  "PLAYER": {
+   "kept": true,
+   "videos": 17,
+   "recall": 1.0,
+   "precision": 1.0
+  },
+  "PLEASED": {
+   "kept": true,
+   "videos": 17,
+   "recall": 0.647,
+   "precision": 0.786
+  },
+  "POCKET": {
+   "kept": true,
+   "videos": 17,
+   "recall": 0.882,
+   "precision": 0.789
+  },
+  "POLICE": {
+   "kept": true,
+   "videos": 10,
+   "recall": 1.0,
+   "precision": 0.909
+  },
+  "POOR": {
+   "kept": false,
+   "videos": 0,
+   "recall": 0.0,
+   "precision": 0.0
+  },
+  "PRESIDENT": {
+   "kept": true,
+   "videos": 17,
+   "recall": 0.882,
+   "precision": 0.75
+  },
+  "PRICE": {
+   "kept": true,
+   "videos": 10,
+   "recall": 1.0,
+   "precision": 1.0
+  },
+  "PRIEST": {
+   "kept": true,
+   "videos": 11,
+   "recall": 0.636,
+   "precision": 0.875
+  },
+  "QUEEN": {
+   "kept": true,
+   "videos": 17,
+   "recall": 0.824,
+   "precision": 0.7
+  },
+  "QUIET": {
+   "kept": true,
+   "videos": 18,
+   "recall": 0.889,
+   "precision": 0.696
+  },
+  "RACE (ETHNICITY)": {
+   "kept": true,
+   "videos": 11,
+   "recall": 0.727,
+   "precision": 0.533
+  },
+  "RADIO": {
+   "kept": true,
+   "videos": 10,
+   "recall": 0.7,
+   "precision": 1.0
+  },
+  "RED": {
+   "kept": false,
+   "videos": 17,
+   "recall": 0.294,
+   "precision": 0.357
+  },
+  "RELIGION": {
+   "kept": true,
+   "videos": 11,
+   "recall": 1.0,
+   "precision": 1.0
+  },
+  "REPORTER": {
+   "kept": false,
+   "videos": 10,
+   "recall": 0.5,
+   "precision": 0.714
+  },
+  "RESTAURANT": {
+   "kept": false,
+   "videos": 16,
+   "recall": 0.375,
+   "precision": 0.857
+  },
+  "RICH": {
+   "kept": false,
+   "videos": 0,
+   "recall": 0.0,
+   "precision": 0.0
+  },
+  "RING": {
+   "kept": true,
+   "videos": 11,
+   "recall": 0.636,
+   "precision": 0.778
+  },
+  "SAD": {
+   "kept": false,
+   "videos": 0,
+   "recall": 0.0,
+   "precision": 0.0
+  },
+  "SATURDAY": {
+   "kept": false,
+   "videos": 11,
+   "recall": 0.364,
+   "precision": 0.571
+  },
+  "SCHOOL": {
+   "kept": true,
+   "videos": 16,
+   "recall": 1.0,
+   "precision": 0.667
+  },
+  "SCIENCE": {
+   "kept": false,
+   "videos": 10,
+   "recall": 0.2,
+   "precision": 1.0
+  },
+  "SCREEN": {
+   "kept": true,
+   "videos": 11,
+   "recall": 1.0,
+   "precision": 1.0
+  },
+  "SEASON": {
+   "kept": true,
+   "videos": 10,
+   "recall": 1.0,
+   "precision": 0.909
+  },
+  "SECOND": {
+   "kept": false,
+   "videos": 12,
+   "recall": 0.25,
+   "precision": 0.75
+  },
+  "SECRETARY": {
+   "kept": true,
+   "videos": 10,
+   "recall": 0.6,
+   "precision": 1.0
+  },
+  "SHALLOW": {
+   "kept": false,
+   "videos": 0,
+   "recall": 0.0,
+   "precision": 0.0
+  },
+  "SHE": {
+   "kept": true,
+   "videos": 18,
+   "recall": 0.778,
+   "precision": 0.7
+  },
+  "SHIRT": {
+   "kept": true,
+   "videos": 17,
+   "recall": 0.882,
+   "precision": 0.789
+  },
+  "SHOES": {
+   "kept": true,
+   "videos": 17,
+   "recall": 1.0,
+   "precision": 1.0
+  },
+  "SHORT": {
+   "kept": true,
+   "videos": 19,
+   "recall": 1.0,
+   "precision": 0.95
+  },
+  "SICK": {
+   "kept": true,
+   "videos": 18,
+   "recall": 1.0,
+   "precision": 1.0
+  },
+  "SIGN": {
+   "kept": false,
+   "videos": 10,
+   "recall": 0.2,
+   "precision": 0.25
+  },
+  "SISTER": {
+   "kept": true,
+   "videos": 17,
+   "recall": 0.765,
+   "precision": 0.591
+  },
+  "SKIRT": {
+   "kept": true,
+   "videos": 16,
+   "recall": 0.938,
+   "precision": 0.882
+  },
+  "SLOW": {
+   "kept": false,
+   "videos": 18,
+   "recall": 0.389,
+   "precision": 0.538
+  },
+  "SMALL OR LITTLE": {
+   "kept": true,
+   "videos": 18,
+   "recall": 0.833,
+   "precision": 0.75
+  },
+  "SOAP": {
+   "kept": false,
+   "videos": 11,
+   "recall": 0.545,
+   "precision": 0.667
+  },
+  "SOFT": {
+   "kept": false,
+   "videos": 0,
+   "recall": 0.0,
+   "precision": 0.0
+  },
+  "SOLDIER": {
+   "kept": false,
+   "videos": 11,
+   "recall": 0.545,
+   "precision": 0.857
+  },
+  "SON": {
+   "kept": true,
+   "videos": 17,
+   "recall": 0.706,
+   "precision": 0.857
+  },
+  "SPORT": {
+   "kept": true,
+   "videos": 11,
+   "recall": 0.636,
+   "precision": 0.875
+  },
+  "SPRING": {
+   "kept": false,
+   "videos": 10,
+   "recall": 0.3,
+   "precision": 1.0
+  },
+  "STORE OR SHOP": {
+   "kept": false,
+   "videos": 18,
+   "recall": 0.5,
+   "precision": 0.5
+  },
+  "STREET OR ROAD": {
+   "kept": false,
+   "videos": 16,
+   "recall": 0.562,
+   "precision": 0.9
+  },
+  "STRONG": {
+   "kept": false,
+   "videos": 0,
+   "recall": 0.0,
+   "precision": 0.0
+  },
+  "STUDENT": {
+   "kept": true,
+   "videos": 10,
+   "recall": 1.0,
+   "precision": 0.909
+  },
+  "SUIT": {
+   "kept": true,
+   "videos": 16,
+   "recall": 1.0,
+   "precision": 1.0
+  },
+  "SUMMER": {
+   "kept": true,
+   "videos": 11,
+   "recall": 0.818,
+   "precision": 0.9
+  },
+  "SUNDAY": {
+   "kept": false,
+   "videos": 11,
+   "recall": 0.364,
+   "precision": 0.444
+  },
+  "T-SHIRT": {
+   "kept": true,
+   "videos": 17,
+   "recall": 0.882,
+   "precision": 0.938
+  },
+  "TABLE": {
+   "kept": true,
+   "videos": 11,
+   "recall": 0.636,
+   "precision": 1.0
+  },
+  "TALL": {
+   "kept": true,
+   "videos": 18,
+   "recall": 0.889,
+   "precision": 0.8
+  },
+  "TEACHER": {
+   "kept": true,
+   "videos": 11,
+   "recall": 1.0,
+   "precision": 1.0
+  },
+  "TEAM": {
+   "kept": true,
+   "videos": 10,
+   "recall": 0.9,
+   "precision": 0.692
+  },
+  "TECHNOLOGY": {
+   "kept": false,
+   "videos": 11,
+   "recall": 0.091,
+   "precision": 0.5
+  },
+  "TELEPHONE": {
+   "kept": false,
+   "videos": 10,
+   "recall": 0.2,
+   "precision": 0.2
+  },
+  "TELEVISION": {
+   "kept": true,
+   "videos": 11,
+   "recall": 0.909,
+   "precision": 0.909
+  },
+  "TEMPLE": {
+   "kept": true,
+   "videos": 17,
+   "recall": 1.0,
+   "precision": 0.944
+  },
+  "THANK YOU": {
+   "kept": true,
+   "videos": 18,
+   "recall": 1.0,
+   "precision": 0.783
+  },
+  "THEY": {
+   "kept": true,
+   "videos": 17,
+   "recall": 1.0,
+   "precision": 0.81
+  },
+  "THICK": {
+   "kept": false,
+   "videos": 0,
+   "recall": 0.0,
+   "precision": 0.0
+  },
+  "THURSDAY": {
+   "kept": false,
+   "videos": 10,
+   "recall": 0.0,
+   "precision": 0.0
+  },
+  "TIGHT": {
+   "kept": false,
+   "videos": 0,
+   "recall": 0.0,
+   "precision": 0.0
+  },
+  "TIME": {
+   "kept": false,
+   "videos": 11,
+   "recall": 0.364,
+   "precision": 0.571
+  },
+  "TODAY": {
+   "kept": true,
+   "videos": 10,
+   "recall": 0.7,
+   "precision": 0.5
+  },
+  "TOMORROW": {
+   "kept": false,
+   "videos": 10,
+   "recall": 0.0,
+   "precision": 0.0
+  },
+  "TOOL": {
+   "kept": true,
+   "videos": 11,
+   "recall": 1.0,
+   "precision": 0.846
+  },
+  "TRAIN": {
+   "kept": true,
+   "videos": 18,
+   "recall": 0.778,
+   "precision": 0.7
+  },
+  "TRAIN STATION": {
+   "kept": true,
+   "videos": 18,
+   "recall": 0.944,
+   "precision": 0.85
+  },
+  "TRAIN TICKET": {
+   "kept": true,
+   "videos": 17,
+   "recall": 0.706,
+   "precision": 0.923
+  },
+  "TRANSPORTATION": {
+   "kept": true,
+   "videos": 19,
+   "recall": 1.0,
+   "precision": 0.905
+  },
+  "TROUSERS": {
+   "kept": true,
+   "videos": 17,
+   "recall": 1.0,
+   "precision": 0.773
+  },
+  "TRUCK": {
+   "kept": true,
+   "videos": 18,
+   "recall": 0.944,
+   "precision": 0.944
+  },
+  "TUESDAY": {
+   "kept": false,
+   "videos": 10,
+   "recall": 0.5,
+   "precision": 0.417
+  },
+  "UGLY": {
+   "kept": false,
+   "videos": 0,
+   "recall": 0.0,
+   "precision": 0.0
+  },
+  "UNIVERSITY": {
+   "kept": true,
+   "videos": 17,
+   "recall": 1.0,
+   "precision": 0.739
+  },
+  "WAITER": {
+   "kept": true,
+   "videos": 11,
+   "recall": 0.909,
+   "precision": 0.667
+  },
+  "WAR": {
+   "kept": true,
+   "videos": 11,
+   "recall": 1.0,
+   "precision": 0.846
+  },
+  "WARM": {
+   "kept": true,
+   "videos": 18,
+   "recall": 0.833,
+   "precision": 0.625
+  },
+  "WE": {
+   "kept": true,
+   "videos": 18,
+   "recall": 1.0,
+   "precision": 1.0
+  },
+  "WEAK": {
+   "kept": false,
+   "videos": 0,
+   "recall": 0.0,
+   "precision": 0.0
+  },
+  "WEDNESDAY": {
+   "kept": true,
+   "videos": 10,
+   "recall": 0.6,
+   "precision": 0.6
+  },
+  "WEEK": {
+   "kept": false,
+   "videos": 10,
+   "recall": 0.0,
+   "precision": 0.0
+  },
+  "WET": {
+   "kept": false,
+   "videos": 18,
+   "recall": 0.5,
+   "precision": 0.409
+  },
+  "WHITE": {
+   "kept": true,
+   "videos": 17,
+   "recall": 0.824,
+   "precision": 0.636
+  },
+  "WIDE": {
+   "kept": true,
+   "videos": 18,
+   "recall": 0.611,
+   "precision": 0.647
+  },
+  "WIFE": {
+   "kept": true,
+   "videos": 17,
+   "recall": 0.824,
+   "precision": 0.519
+  },
+  "WINDOW": {
+   "kept": true,
+   "videos": 11,
+   "recall": 1.0,
+   "precision": 0.846
+  },
+  "WOMAN": {
+   "kept": false,
+   "videos": 17,
+   "recall": 0.235,
+   "precision": 0.286
+  },
+  "YEAR": {
+   "kept": true,
+   "videos": 11,
+   "recall": 0.636,
+   "precision": 0.7
+  },
+  "YELLOW": {
+   "kept": false,
+   "videos": 17,
+   "recall": 0.294,
+   "precision": 0.333
+  },
+  "YESTERDAY": {
+   "kept": false,
+   "videos": 10,
+   "recall": 0.5,
+   "precision": 0.357
+  },
+  "YOU": {
+   "kept": false,
+   "videos": 17,
+   "recall": 0.647,
+   "precision": 0.423
+  },
+  "YOU (PLURAL)": {
+   "kept": true,
+   "videos": 17,
+   "recall": 0.706,
+   "precision": 0.5
+  },
+  "YOUNG": {
+   "kept": true,
+   "videos": 18,
+   "recall": 0.778,
+   "precision": 0.7
+  }
+ }
+}
